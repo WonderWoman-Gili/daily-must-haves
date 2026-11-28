@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שעות עבודה</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d667a;--bd:#d9dde8;--pr:#4f46e5;--home:#10b981;--off:#4f46e5;--lv:#f59e0b;--bad:#dc2626;--ok:#059669;--wk:#eef0f7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1f2b;--tx:#e8ebf4;--mu:#a9b1c4;--bd:#2b3142;--pr:#8b85ff;--home:#34d399;--off:#8b85ff;--lv:#fbbf24;--bad:#f87171;--ok:#34d399;--wk:#232838;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1b1f2b;--tx:#e8ebf4;--mu:#a9b1c4;--bd:#2b3142;--pr:#8b85ff;--home:#34d399;--off:#8b85ff;--lv:#fbbf24;--bad:#f87171;--ok:#34d399;--wk:#232838;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.35;padding:12px;max-width:760px;margin-inline:auto}
+h1{font-size:24px;margin:4px 0 8px}h2{font-size:20px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav b{font-size:21px}
+button,.btn{font:inherit;font-size:17px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 14px;cursor:pointer}
+button[disabled]{opacity:.35}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.kpi{background:var(--wk);border-radius:10px;padding:5px 4px;text-align:center}
+.kpi b{display:block;font-size:18px}.kpi span{font-size:12px;color:var(--mu)}
+.sub{font-size:16px;color:var(--mu);margin-top:10px}
+.linkbar{display:flex;flex-direction:column;gap:8px}
+.linkbar a.url{font-size:15px;color:var(--pr);word-break:break-all}
+.row2{display:flex;gap:8px}.row2>*{flex:1;text-align:center;text-decoration:none}
+.wk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--bd)}
+.wk:first-of-type{border-top:0}
+.wk small{color:var(--mu);display:block;font-size:15px}
+.pill{border-radius:999px;padding:5px 12px;font-size:16px;font-weight:700;white-space:nowrap}
+.under{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.over{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.cur{outline:2px solid var(--pr);border-radius:8px;padding-inline:6px}
+.day{display:block;padding:10px 0;border-top:1px solid var(--bd)}
+.dhd{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.dhd .dl{min-width:74px}
+.dsum{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px}
+.arr{font-size:20px;color:var(--mu);padding-inline:4px}
+.dbody{margin-top:10px;padding:12px;background:var(--wk);border-radius:10px}
+.dbody .vrow{font-size:18px;margin-bottom:10px}
+.seg{padding:8px;margin-bottom:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.sn{background:var(--pr);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px;font-size:17px}
+.spl{color:#0284c7;font-weight:800;font-size:16px}
+.vseg{display:grid;grid-template-columns:1.3fr 1.5fr .8fr;gap:8px;align-items:center;padding:3px 0;font-size:16px}
+.tm{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 16px;align-items:center;margin-top:8px}.tm label{display:flex;align-items:center;gap:6px;font-size:16px;flex:none}
+.tsel{display:inline-flex;gap:4px;align-items:center}.tsel select{flex:none;width:54px;padding:6px 2px;font-size:16px}.tsel select[data-f$="h"]{width:68px}
+.d-sick{background:color-mix(in srgb,var(--bad) 16%,transparent);border-radius:10px;padding-inline:8px;border-inline-start:6px solid var(--bad)}
+.d-vac{background:color-mix(in srgb,#3b82f6 16%,transparent);border-radius:10px;padding-inline:8px;border-inline-start:6px solid #3b82f6}
+.d-oth{background:color-mix(in srgb,var(--lv) 18%,transparent);border-radius:10px;padding-inline:8px;border-inline-start:6px solid var(--lv)}
+.d-sick .dsum,.d-vac .dsum,.d-oth .dsum{font-weight:700}
+.half{background:#ea580c;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;margin-inline-start:4px;white-space:nowrap}
+.ltr,.kpi b,.dsum b,.live,.hrs,.tsel{direction:ltr;unicode-bidi:isolate}
+.tsel select{direction:ltr}
+.chip{padding:5px 2px;font-size:13px;border-radius:999px;white-space:nowrap;text-align:center}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.hb{font-size:18px;font-weight:800;padding:2px 10px;border-radius:999px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.hb.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.hb.lo{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+.hb.nz{background:var(--wk);color:var(--mu)}
+.live{font-size:20px;color:var(--pr)}
+.dsum{font-size:16px!important}.dl{font-size:17px!important}.vrow{font-size:16px!important}
+#topBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:54px;height:54px;border-radius:50%;padding:0;font-size:24px;background:var(--pr);color:#fff;border:0;box-shadow:0 3px 10px rgba(0,0,0,.3);display:none}
+.d-comp{background:color-mix(in srgb,#a3e635 28%,transparent);border-radius:10px;padding-inline:8px;border-inline-start:6px solid #84cc16}.d-comp .dsum{font-weight:700;font-size:14px!important}
+.t-comp{border-inline-start-color:#84cc16!important}
+#setSum{font-size:20px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:flex-start;gap:12px;align-items:center}
+#setSum::-webkit-details-marker{display:none}
+#setSum::after{content:"▾ הרחבה";font-size:16px;font-weight:600;color:var(--mu)}
+#setCard[open] #setSum::after{content:"▴ כיווץ"}
+body{padding-bottom:90px}
+#mcalc .pill{font-size:20px;padding:6px 14px}
+.sech{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;padding:9px 12px;background:var(--wk);border:0;border-radius:10px;font-size:17px;font-weight:700;color:var(--tx);text-align:start}
+.sech .pm{font-size:16px}
+.secb{display:none;margin-top:6px}.secb.open{display:block}
+.err{color:var(--bad);font-size:16px;margin-top:8px}
+.okm{color:var(--ok);font-weight:700;margin-inline-start:8px}
+.day.we{background:var(--wk);border-radius:8px;padding-inline:6px}
+.day.today .dl{color:var(--pr);font-weight:700}
+.dl{font-size:19px;font-weight:600;line-height:1.2}.dl small{color:var(--mu);display:block;font-size:13px;font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;min-width:0}
+select{flex:1 1 100%}input[type=time]{width:118px}input[type=number]{width:84px}
+.hrs{font-weight:700;font-size:20px;min-width:56px;text-align:center}
+.t-home{border-inline-start:5px solid var(--home);padding-inline-start:8px}.t-office{border-inline-start:5px solid var(--off);padding-inline-start:8px}
+.t-sick,.t-vac,.t-hol,.t-comp{border-inline-start:5px solid var(--lv);padding-inline-start:8px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--mu);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px}
+.chart svg{width:100%;height:auto;display:block}
+.set{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.msg{font-size:15px;color:var(--mu);margin-top:8px}
+.st{font-size:16px;margin-top:10px;font-weight:600;color:var(--ok)}
+</style>
+</head>
+<body>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px"><h1 style="margin:4px 0">⏱️ שעות עבודה</h1><button id="linkBtn" style="padding:6px 12px;font-size:15px;white-space:nowrap">🔗 העתקת קישור</button></div>
+
+<div id="openCard" style="display:none"></div>
+
+<div style="margin-bottom:12px;display:flex;justify-content:center"><button id="todayBtn" style="width:200px;height:64px;border-radius:16px;font-weight:700;font-size:16px;line-height:1.25;padding:4px;background:var(--pr);color:#fff;border:0"></button></div>
+
+<div class="card">
+  <div class="nav"><button id="prev">▶</button><b id="mlabel"></b><button id="next">◀</button></div>
+  <button class="sech" data-sec="calc"><span>חישוב חודשי (פלוס / חוסר)</span><b class="pm">➕</b></button>
+  <div id="mcalc" class="secb" style="padding:10px;background:var(--wk);border-radius:12px"></div>
+  <button class="sech" data-sec="hrs"><span>כמה שעות עבדתי</span><b class="pm">➕</b></button>
+  <div id="hrsBody" class="secb"><div class="kpis" id="kpis"></div>
+  <div class="sub" id="cmp"></div></div>
+  <div class="st" id="status">✓ השמירה אוטומטית בכל שינוי</div>
+</div>
+
+<div class="card"><h2>ימים</h2><div class="ctl" id="flt" style="margin:8px 0 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px"></div><div id="days"></div></div>
+
+<div class="card"><h2>השוואה חודשית</h2><div class="chart" id="chart"></div>
+  <div class="leg"><span><i style="background:var(--off)"></i>משרד</span><span><i style="background:var(--home)"></i>בית</span><span><i style="background:var(--lv)"></i>מחלה, חופש, חג</span></div><div class="msg">מתחת לכל חודש: שעות משרד (סגול) ושעות בית (ירוק).</div></div>
+
+<details class="card" id="setCard"><summary id="setSum">⚙️ הגדרות</summary>
+  <div style="margin-top:12px">
+  <div class="set"><label>שעות ביום רגיל (ראשון עד רביעי)</label><input type="text" id="sStd" inputmode="text" placeholder="9:06" style="width:96px;text-align:center"></div>
+  <div class="set" style="margin-top:8px"><label>שעות ביום חמישי</label><input type="text" id="sThu" inputmode="text" placeholder="9:06" style="width:96px;text-align:center"></div>
+    <div class="set" style="margin-top:8px"><label>הפחתת שעות בערב חג</label><input type="text" id="sEve" inputmode="text" placeholder="5:00" style="width:96px;text-align:center"></div>
+  <div class="set" style="margin-top:8px"><label>יעד שעות ביום חול המועד</label><input type="text" id="sChm" inputmode="text" placeholder="9:06" style="width:96px;text-align:center"></div>
+  <div class="msg">מחלה וחופש נספרים כשעות לפי תקן היום (ראשון עד רביעי, או חמישי), וחצי יום = חצי. חג וחופש על חשבון החברה לא נספרים. אפשר להקליד בפורמט 9:06.</div>
+</div>
+</details>
+
+<div class="card"><div class="row2"><button id="exportBtn">📤 ייצוא הכל (העתקה)</button><button id="csvBtn">⬇️ הורדת CSV</button></div></div>
+
+<button id="topBtn" aria-label="חזרה לראש העמוד">↑</button>
+<script>
+const PAGE_URL="";
+const PROJ_CODE=71,PROJ_PCT=30;
+const MIN=new Date(2026,9,1); // תיעוד החל מ-01/10/2026
+const TYPES={home:"עבודה מהבית",office:"עבודה מהמשרד",sick:"יום מחלה",vac:"חופש",hol:"חג",comp:"חופש על חשבון החברה",chm:"חול המועד",eve:"ערב חג"};
+const LEAVE=["sick","vac","hol","comp"];
+const WD=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const MN=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+let settings={std:9.1,thu:8.1,chm:6,eve:5,fin:8.74,count:{sick:true,vac:true,hol:true,comp:true}};
+let entries={};let now=new Date();let cur=new Date(Math.max(new Date(now.getFullYear(),now.getMonth(),1),MIN));
+let dbRef=null,uid=null;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmtD=d=>pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
+const fmtH=h=>{const neg=h<0;let m=Math.round(Math.abs(h)*60);return (neg?"-":"")+Math.floor(m/60)+":"+pad(m%60)};
+const mins=t=>{if(!t)return null;const [a,b]=t.split(":").map(Number);return a*60+b};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const WORK=["home","office"];
+function norm(v){if(!v)return null;if(Array.isArray(v.segs)&&(v.segs.length||v.chm||v.eve))return v;if(v.type)return{date:v.date,segs:[{type:v.type,start:v.start||"",end:v.end||""}]};return null}
+function segList(e){
+  const out=[];if(!e||!e.segs)return out;let used=0;
+  e.segs.forEach(g=>{
+    if(WORK.includes(g.type)){const a=mins(g.start),b=mins(g.end);out.push({...g,h:(a!=null&&b!=null&&b>a)?(b-a)/60:0})}
+    else if(g.type==="comp"||g.type==="hol"||g.type==="chm"||g.type==="eve"){out.push({...g,h:0})}
+    else{const dayH=stdFor(e.date);let h=(g.half?dayH/2:dayH);h=Math.max(0,Math.min(h,dayH-used));used+=h;out.push({...g,h})}
+  });
+  return out;
+}
+const parseH=v=>{v=String(v).trim();if(v.includes(":")){const [h,m]=v.split(":").map(Number);return (h||0)+(m||0)/60}return Number(v)||0};
+const stdFor=k=>{const d=k?new Date(k+"T00:00:00").getDay():0;return d===4?(Number(settings.thu)||0):(Number(settings.std)||0)};
+const weeklyTarget=()=>4*(Number(settings.std)||0)+(Number(settings.thu)||0);
+const dayTgt=(e,k)=>e&&e.chm?(Number(settings.chm)||0):e&&e.eve?Math.max(0,stdFor(k)-(Number(settings.eve)||0)):stdFor(k);
+const hoursOf=e=>segList(e).reduce((a,g)=>a+g.h,0);
+function setStatus(t,bad){const s=$("status");s.textContent=t;s.style.color=bad?"var(--bad)":"var(--ok)"}
+function lsLoad(){
+  try{
+    const rawE=JSON.parse(localStorage.getItem("wh-entries-v1")||"{}");
+    const ne={};
+    Object.keys(rawE).forEach(k=>{if(k>="2026-10-01"){const nv=norm(rawE[k]);if(nv)ne[k]=nv}});
+    entries=ne;
+    const rawS=JSON.parse(localStorage.getItem("wh-settings-v1")||"null");
+    if(rawS&&typeof rawS==="object")settings={...settings,...rawS,count:{...settings.count,...(rawS.count||{})}};
+  }catch(e){}
+}
+function lsSave(){
+  try{
+    localStorage.setItem("wh-entries-v1",JSON.stringify(entries));
+    localStorage.setItem("wh-settings-v1",JSON.stringify(settings));
+  }catch(e){}
+}
+async function copyText(txt){
+  try{await navigator.clipboard.writeText(txt);return true}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(e2){return false}
+  }
+}
+async function save(k,quiet){
+  lsSave();
+  if(!dbRef){if(!quiet)setStatus("✓ נשמר מקומית במכשיר זה");return true}
+  try{
+    const e=entries[k],ref=dbRef.collection("data/users/"+uid).doc("e-"+k);
+    if(!e||(!(e.segs&&e.segs.length)&&!e.chm&&!e.eve))await ref.delete();else await ref.set(e);
+    if(!quiet)setStatus("✓ נשמר "+new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}));
+    return true;
+  }catch(err){setStatus("✓ נשמר מקומית (שגיאת סנכרון: "+(err&&err.code||"")+")",true);return true}
+}
+async function saveSettings(){
+  lsSave();
+  if(!dbRef){setStatus("✓ ההגדרות נשמרו מקומית");return}
+  try{await dbRef.collection("data/users/"+uid).doc("settings").set(settings);setStatus("✓ ההגדרות נשמרו")}catch(e){setStatus("✓ ההגדרות נשמרו מקומית (שגיאת סנכרון)",true)}
+}
+function monthTotals(y,m){
+  let o=0,h=0,l=0,c=0,hl=0,days=0,cdays=0,hdays=0,cdates=[],hdates=[];const n=new Date(y,m+1,0).getDate();
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d);if(dt<MIN)continue;const L=segList(entries[key(dt)]);if(!L.length)continue;let work=false,comp=false,hol=false;
+    L.forEach(g=>{if(g.type==="office"){o+=g.h;if(g.h>0)work=true}else if(g.type==="home"){h+=g.h;if(g.h>0)work=true}else if(g.type==="comp"){c+=g.h;comp=true}else if(g.type==="hol"){hl+=g.h;hol=true}else l+=g.h});
+    if(work)days++;if(comp){cdays++;cdates.push(pad(d)+"/"+pad(m+1))}if(hol){hdays++;hdates.push(pad(d)+"/"+pad(m+1))}}
+  return{o,h,l,c,hl,t:o+h+l+c+hl,days,cdays,hdays,cdates,hdates};
+}
+function weeksOf(y,m){
+  const first=new Date(y,m,1),last=new Date(y,m+1,0),tg=weeklyTarget(),out=[];
+  let s=addDays(first,-first.getDay());
+  while(s<=last){
+    const e=addDays(s,6),eff=s<MIN?MIN:s,partial=s<MIN;let tot=0;
+    for(let i=0;i<7;i++){const d=addDays(s,i);if(d>=MIN)tot+=hoursOf(entries[key(d)])}
+    let target=tg;
+    if(partial){target=0;for(let d=eff;d<=e;d=addDays(d,1))if(d.getDay()<=4)target+=stdFor(key(d))}
+    out.push({start:eff,end:e,tot,target,partial,diff:tot-target});
+    s=addDays(s,7);
+  }
+  return out;
+}
+function fmtRanges(arr,y,m){
+  const nums=arr.map(x=>parseInt(x,10)).sort((a,b)=>a-b),groups=[];
+  nums.forEach(n=>{const g=groups[groups.length-1];
+    if(g){const prev=g[g.length-1],gap=n-prev,thu=new Date(y,m,prev).getDay()===4;if(gap===1||(thu&&gap===3)){g.push(n);return}}
+    groups.push([n])});
+  return groups.map(g=>g.length>1?g[0]+"-"+g[g.length-1]+"."+(m+1):g[0]+"."+(m+1)).join(", ");
+}
+const hasOpen=e=>!!(e&&e.segs&&e.segs.some(g=>WORK.includes(g.type)&&g.start&&!g.end));
+function renderOpen(){
+  const c=$("openCard"),list=Object.keys(entries).sort().filter(k=>hasOpen(entries[k])&&new Date(k+"T00:00:00").getDay()<5);
+  if(!list.length){c.style.display="none";c.innerHTML="";return}
+  c.style.display="block";
+  c.innerHTML=`<div class="card" style="border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));padding:10px"><div style="font-weight:800;color:var(--bad);margin-bottom:4px">⏳ חסרה שעת יציאה</div>${list.map(k=>{const d=new Date(k+"T00:00:00"),g=entries[k].segs.find(x=>WORK.includes(x.type)&&x.start&&!x.end);return `<div class="tot" style="margin:6px 0 0;font-size:17px"><span><b>${WD[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}</b> · כניסה <span class="ltr">${g.start}</span></span><button data-open="${k}" style="padding:6px 12px;font-size:15px">עדכון יציאה</button></div>`}).join("")}</div>`;
+}
+$("openCard").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-open]");if(!b)return;const k=b.dataset.open,d=new Date(k+"T00:00:00");
+  cur=new Date(d.getFullYear(),d.getMonth(),1);filt="all";renderFilter();open.add(k);savedOk.delete(k);startEdit(k);
+  renderDays();renderSummary();
+  const el=$("d-"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+});
+const secOpen={calc:false,hrs:false};
+function renderSec(){
+  [["calc","mcalc"],["hrs","hrsBody"]].forEach(([k,id])=>{
+    $(id).classList.toggle("open",secOpen[k]);
+    const b=document.querySelector(`[data-sec="${k}"] .pm`);if(b)b.textContent=secOpen[k]?"➖":"➕";
+  });
+}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-sec]");if(!b)return;const k=b.dataset.sec;secOpen[k]=!secOpen[k];renderSec()});
+function collapseSecs(){secOpen.calc=false;secOpen.hrs=false;renderSec()}
+function renderSummary(){renderOpen();
+  const y=cur.getFullYear(),m=cur.getMonth();
+  $("mlabel").textContent=MN[m]+" "+y;
+  $("prev").style.visibility=cur<=MIN?"hidden":"visible";
+  const t=monthTotals(y,m);
+  const extra=[];
+  if(t.l>0)extra.push(`<div class="kpi" style="grid-column:span 2"><b>${fmtH(t.l)}</b><span>היעדרויות (מחלה וחופש)</span></div>`);
+  if(t.hdays)extra.push(`<div class="kpi" style="grid-column:span 3"><b style="font-size:15px">חג · ${fmtRanges(t.hdates,y,m)}</b></div>`);
+  if(t.cdays)extra.push(`<div class="kpi" style="grid-column:span 3;background:color-mix(in srgb,#a3e635 32%,transparent);border:2px solid #84cc16"><b style="font-size:15px">חופש על חשבון החברה · ${fmtRanges(t.cdates,y,m)}</b></div>`);
+  $("kpis").innerHTML=`<div class="kpi"><b>${fmtH(t.t)}</b><span>סה״כ חודשי</span></div><div class="kpi" style="background:color-mix(in srgb,#22d3ee 30%,transparent);border:2px solid #22d3ee"><b>${fmtH(t.t*PROJ_PCT/100)}</b><span>קוד ${PROJ_CODE} · ${PROJ_PCT}%</span></div><div class="kpi"><b>${fmtH(t.o)}</b><span>משרד</span></div><div class="kpi"><b>${fmtH(t.h)}</b><span>בית</span></div><div class="kpi"><b>${t.days}</b><span>ימי עבודה</span></div><div class="kpi"><b>${t.days?fmtH((t.o+t.h)/t.days):"0:00"}</b><span>ממוצע ליום</span></div>${extra.join("")}`;
+  if(cur>MIN){const pm=new Date(y,m-1,1),p=monthTotals(pm.getFullYear(),pm.getMonth()),d=t.t-p.t;
+    $("cmp").textContent="לעומת "+MN[pm.getMonth()]+": "+(d>=0?"+":"-")+fmtH(Math.abs(d))+" שעות"}
+  else $("cmp").textContent="החודש הראשון בתיעוד (מ-01/10/2026)";
+  renderMonthCalc(y,m,t);renderChart();
+}
+function renderMonthCalc(y,m,t){
+  const n=new Date(y,m+1,0).getDate(),eps=0.0083;
+  const calcH=e=>{const SD=stdFor(e&&e.date);let w=0,l=0;segList(e).forEach(g=>{if(WORK.includes(g.type))w+=g.h;else if(g.type!=="comp"&&g.type!=="hol")l+=g.half?SD/2:SD});return w+Math.min(l,SD)};
+  const tgt=(e,dt)=>dayTgt(e,key(dt));
+  let total=0,typed=0,expTyped=0,monthTarget=0,T=0;
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d);if(dt<MIN)continue;const e=entries[key(dt)],h=calcH(e);T+=h;
+    if(dt.getDay()>4)continue;const cf=Math.min(1,segList(e).reduce((a,g)=>a+(g.type==="comp"||g.type==="hol"?(g.half?0.5:1):0),0)),te=tgt(e,dt)*(1-cf);total+=1-cf;monthTarget+=te;if(h>0){typed++;expTyped+=te}}
+  const remain=Math.max(0,Math.round(total-typed)),diff=T-expTyped,need=monthTarget-T;
+  const D=x=>`<span class="ltr">${fmtH(x)} (${x.toFixed(2)})</span>`;
+  const pill=diff<-eps?`<span class="pill under">חוסר ${D(-diff)}</span>`:Math.abs(diff)<=eps?`<span class="pill over">בדיוק ביעד</span>`:`<span class="pill over">פלוס ${D(diff)}</span>`;
+  let big;
+  if(need<=eps)big=`<b style="color:var(--ok)">✓ היעד החודשי הושלם${need<-eps?" (עודף "+fmtH(-need)+")":""}</b>`;
+  else if(remain<=0)big=`<b style="color:var(--bad)">חסרות ${D(need)} לסוף החודש</b>`;
+  else big=`<b style="color:var(--pr)">נדרש ${D(need/remain)} ליום ב-${remain} ימים שנותרו</b>`;
+  $("mcalc").innerHTML=`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16px">${pill}<span>${typed} ימים · ${D(T)} מתוך ${D(expTyped)}</span><span>${big}</span></div>`;
+}
+function renderChart(){
+  const nowM=new Date(now.getFullYear(),now.getMonth(),1),last=cur>nowM?cur:nowM,arr=[];
+  for(let d=new Date(MIN);d<=last;d=new Date(d.getFullYear(),d.getMonth()+1,1))arr.push({y:d.getFullYear(),m:d.getMonth(),...monthTotals(d.getFullYear(),d.getMonth())});
+  const N=arr.length,mx=Math.max(1,...arr.map(a=>a.t)),W=480,H=200,slot=W/Math.max(N,3),bw=Math.min(54,slot*0.6);
+  let s=`<svg viewBox="0 0 ${W} ${H+74}" direction="ltr" role="img" aria-label="השוואה חודשית">`;
+  arr.forEach((a,i)=>{
+    const x=i*slot+(slot-bw)/2;let yy=H;
+    [[a.o,"var(--off)"],[a.h,"var(--home)"],[a.l+a.hl,"var(--lv)"]].forEach(([v,c])=>{const hh=v/mx*(H-22);yy-=hh;if(hh>0)s+=`<rect x="${x}" y="${yy}" width="${bw}" height="${hh}" rx="4" fill="${c}"/>`});
+    if(a.t>0)s+=`<text x="${x+bw/2}" y="${yy-5}" text-anchor="middle" font-size="${N>6?11:14}" font-weight="700" fill="var(--tx)">${fmtH(a.t)}</text>`;
+    const sel=a.y===cur.getFullYear()&&a.m===cur.getMonth();
+    s+=`<text x="${x+bw/2}" y="${H+18}" text-anchor="middle" font-size="14" fill="var(--mu)" ${sel?'font-weight="700"':""}>${MN[a.m].slice(0,3)}</text><text x="${x+bw/2}" y="${H+34}" text-anchor="middle" font-size="11" fill="var(--mu)">${a.y}</text><text x="${x+bw/2}" y="${H+52}" text-anchor="middle" font-size="${N>6?10:13}" font-weight="700" fill="var(--off)">${fmtH(a.o)}</text><text x="${x+bw/2}" y="${H+68}" text-anchor="middle" font-size="${N>6?10:13}" font-weight="700" fill="var(--home)">${fmtH(a.h)}</text>`;
+  });
+  $("chart").innerHTML=s+"</svg>";
+}
+const open=new Set(),editing={},savedOk=new Set();let lastType="office";
+const lvCls={home:"t-home",office:"t-office",sick:"t-sick",vac:"t-vac",hol:"t-hol",comp:"t-comp"};
+const HRS=Array.from({length:24},(_,i)=>pad(i)),MNS=Array.from({length:60},(_,i)=>pad(i));
+function timeSel(f,val){const [hh,mm]=val?val.split(":"):["",""];
+  return `<span class="tsel"><select data-f="${f}h" aria-label="שעה"><option value="">שעה</option>${HRS.map(x=>`<option ${x===hh?"selected":""}>${x}</option>`).join("")}</select>:<select data-f="${f}m" aria-label="דקות">${MNS.map(x=>`<option ${x===(mm||"00")?"selected":""}>${x}</option>`).join("")}</select></span>`}
+function segHTML(g,i,n){
+  const work=WORK.includes(g.type);
+  let extra="";
+  if(work)extra=`<div class="tm"><label>כניסה ${timeSel("s",g.start)}</label><label>יציאה ${timeSel("e",g.end)}</label></div>`;
+  else if(g.type==="chm")extra=`<div class="msg" style="margin-top:6px">יעד היום: ${fmtH(Number(settings.chm)||0)} · שורות עבודה מוסיפים ב-➕</div>`;
+  else if(g.type==="eve")extra=`<div class="msg" style="margin-top:6px">יעד מופחת ב-${fmtH(Number(settings.eve)||0)} · שורות עבודה מוסיפים ב-➕</div>`;
+  else if(g.type==="comp"||g.type==="hol")extra=`<div class="msg" style="margin-top:6px">לא נספר בשעות</div>`;
+  else extra=`<div class="tm"><label><input type="checkbox" data-f="half" style="width:24px;height:24px" ${g.half?"checked":""}> חצי יום</label></div>`;
+  return `<div class="seg" data-i="${i}"><div class="ctl">${n>1?`<b class="sn">${i+1}</b>`:""}<select data-f="type" style="flex:1 1 0">${Object.entries(TYPES).map(([v,l])=>`<option value="${v}" ${g.type===v?"selected":""}>${l}</option>`).join("")}</select><button data-a="del" aria-label="מחיקת שורה">✕</button></div>${extra}</div>`;
+}
+function editHTML(k,dr){
+  const n=dr.segs.length,wn=dr.segs.filter(g=>WORK.includes(g.type)).length;
+  const noTot=n&&dr.segs.every(g=>g.type==="comp"||g.type==="hol");
+  return `${dr.segs.map((g,i)=>segHTML(g,i,n)).join("")}<div class="tot">${wn>1?`<span class="spl">⚡ יום מפוצל · ${wn} כניסות</span>`:"<span></span>"}${noTot?"":`<span>סה״כ: <b class="live">${fmtH(hoursOf(dr))}</b></span>`}</div>${dr.err?`<div class="err">${dr.err}</div>`:""}<div class="row2"><button data-a="save">💾 שמירה</button><button data-a="cancel">ביטול</button></div><button data-a="add" style="margin-top:10px;width:100%">➕ הוספת כניסה / יציאה</button>`;
+}
+function hbadge(e,d){const h=hoursOf(e),tg=dayTgt(e,key(d)),c=h<=0?"nz":h>=tg-0.0083?"ok":"lo";return `<b class="hb ${c}">${fmtH(h)}</b>`}
+function dayRowHTML(d){
+  const k=key(d),e=entries[k],dr=editing[k],isOpen=open.has(k),today=key(new Date())===k;
+  const L=segList(e),has=L.length>0;
+  const splitN=L.filter(g=>WORK.includes(g.type)).length;
+  const ICON={sick:"🤒",vac:"🏖️",hol:"🎉",comp:"🏢"};
+  const label=[...new Set(L.map(g=>`${ICON[g.type]||""} ${TYPES[g.type]}${g.half?' <span class="half">חצי יום</span>':""}`.trim()))].join(" + ");
+  const eveB=e&&e.eve?' <span class="half" style="background:#0d9488">ערב חג</span>':"";
+  const chmB=e&&e.chm?' <span class="half" style="background:#0d9488">חול המועד</span>':"";
+  const openB=L.some(g=>WORK.includes(g.type)&&g.start&&!g.end)?' <span class="half" style="background:#64748b">ממתין ליציאה</span>':"";
+  const dcls=L.some(g=>g.type==="sick")?"d-sick":L.some(g=>g.type==="vac")?"d-vac":L.some(g=>g.type==="hol")?"d-oth":L.some(g=>g.type==="comp")?"d-comp":"";
+  let body="";
+  if(isOpen){
+    if(dr)body=editHTML(k,dr);
+    else if(has)body=(splitN>1?`<div class="spl" style="margin-bottom:6px">⚡ יום מפוצל · ${splitN} כניסות</div>`:"")+L.map(g=>{const nw=g.type==="comp"||g.type==="hol";return `<div class="vseg"><span>${TYPES[g.type]}${g.half?' <span class="half">חצי יום</span>':""}</span><span class="ltr">${g.start?g.start+"–"+(g.end||"…"):""}</span>${nw?"<span></span>":`<b class="ltr">${fmtH(g.h)}</b>`}</div>`}).join("")+`<div class="tot" style="margin:8px 0 0"><span>${L.every(g=>g.type==="comp"||g.type==="hol")?"":"סה״כ: "+hbadge(e,d)}${savedOk.has(k)?'<span class="okm">✓ נשמר</span>':""}</span><button data-a="edit">✏️ עריכה</button></div>`;
+    else body=`<div class="vrow">אין תיעוד ליום הזה</div><button data-a="edit">➕ הוספה</button>`;
+  }
+  const cls=has?lvCls[L[0].type]:"";
+  return `<div class="day ${today?"today":""} ${dcls}" id="d-${k}" data-k="${k}"><button class="dhd" data-a="toggle" aria-expanded="${isOpen}"><span class="dl">${pad(d.getDate())}/${pad(d.getMonth()+1)}<small>${WD[d.getDay()]}</small></span><span class="dsum"><span class="${cls}" style="${has?"padding-inline-start:8px":"color:var(--mu)"}">${splitN>0?(openB+chmB+eveB):has?label+openB+chmB+eveB:((chmB+eveB)||"אין תיעוד")}</span>${has&&!L.every(g=>g.type==="comp"||g.type==="hol")?hbadge(e,d):""}</span><span class="arr">${isOpen?"▲":"▼"}</span></button>${isOpen?`<div class="dbody">${body}</div>`:""}</div>`;
+}
+let filt="all";
+const FILTERS=[["all","הכול"],["work","עבודה"],["sick","מחלה"],["vac","חופש"],["hol","חג"],["eve","ערב חג"],["comp","חופש חברה"],["half","חצי יום"],["chm","חול המועד"]];
+function renderFilter(){$("flt").innerHTML=FILTERS.map(([v,l])=>`<button class="chip ${filt===v?"on":""}" data-flt="${v}">${l}</button>`).join("")}
+function matchF(e){
+  if(filt==="all")return true;const L=segList(e);
+  if(filt==="work")return L.some(g=>WORK.includes(g.type));
+  if(filt==="half")return L.some(g=>g.half);
+  if(filt==="chm")return !!(e&&e.chm);
+  if(filt==="eve")return !!(e&&e.eve);
+  return L.some(g=>g.type===filt);
+}
+$("flt").addEventListener("click",ev=>{const b=ev.target.closest("[data-flt]");if(!b)return;filt=b.dataset.flt;renderFilter();renderDays()});
+function renderDays(){
+  const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate();let h="";
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d);if(dt>=MIN&&dt.getDay()<5&&matchF(entries[key(dt)]))h+=dayRowHTML(dt)}
+  $("days").innerHTML=h||'<div class="msg">אין ימים מתאימים לסינון</div>';
+}
+function swapRow(k){const row=$("d-"+k);if(!row)return;const t=document.createElement("div");t.innerHTML=dayRowHTML(new Date(k+"T00:00:00"));row.replaceWith(t.firstChild)}
+const newSeg=()=>({type:lastType,start:"",end:""});
+function startEdit(k){const e=entries[k];const segs=e&&e.segs&&e.segs.length?e.segs.map(g=>({type:g.type,start:g.start||"",end:g.end||"",half:!!g.half})):[];if(e&&e.eve)segs.unshift({type:"eve"});if(e&&e.chm)segs.unshift({type:"chm"});if(!segs.length)segs.push(newSeg());editing[k]={date:k,segs}}
+async function commitDay(k){
+  const dr=editing[k];if(!dr)return;
+  const chm=dr.segs.some(g=>g.type==="chm"),eve=dr.segs.some(g=>g.type==="eve");
+  const segs=dr.segs.filter(g=>g.type!=="chm"&&g.type!=="eve"&&!(WORK.includes(g.type)&&!g.start&&!g.end));
+  const fail=t=>{dr.err="⚠ "+t;swapRow(k)};
+  const w=[];
+  for(const g of segs){if(!WORK.includes(g.type))continue;
+    if(!g.start)return fail("יש לבחור שעת כניסה בכל שורה");
+    if(g.end&&mins(g.end)<=mins(g.start))return fail("שעת היציאה צריכה להיות אחרי הכניסה");
+    if(g.end)w.push(g)}
+  w.sort((a,b)=>mins(a.start)-mins(b.start));
+  for(let i=1;i<w.length;i++)if(mins(w[i].start)<mins(w[i-1].end))return fail("יש חפיפה בין שורות");
+  if(!segs.length&&!chm&&!eve)delete entries[k];else entries[k]={date:k,segs:segs.map(g=>WORK.includes(g.type)?{type:g.type,start:g.start,end:g.end}:{type:g.type,...(g.half?{half:true}:{})}),...(chm?{chm:true}:{}),...(eve?{eve:true}:{})};
+  if(segs.length)lastType=segs[segs.length-1].type;
+  delete editing[k];savedOk.delete(k);swapRow(k);renderSummary();
+  const ok=await save(k);if(ok){savedOk.add(k);swapRow(k);collapseSecs()}
+}
+$("days").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-a]");if(!b)return;
+  const row=b.closest(".day");if(!row)return;const k=row.dataset.k,a=b.dataset.a,dr=editing[k];
+  if(a==="toggle"){if(open.has(k)){open.delete(k);delete editing[k]}else{open.add(k);if(!(entries[k]&&entries[k].segs&&entries[k].segs.length))startEdit(k)}savedOk.delete(k);swapRow(k)}
+  else if(a==="edit"){startEdit(k);open.add(k);savedOk.delete(k);swapRow(k)}
+  else if(a==="cancel"){delete editing[k];swapRow(k)}
+  else if(a==="add"&&dr){dr.segs.push(newSeg());delete dr.err;swapRow(k)}
+  else if(a==="del"&&dr){const i=Number(b.closest(".seg").dataset.i);dr.segs.splice(i,1);delete dr.err;swapRow(k)}
+  else if(a==="save")commitDay(k);
+});
+function onField(ev){
+  const f=ev.target.dataset.f;if(!f)return;
+  const row=ev.target.closest(".day"),sg=ev.target.closest(".seg");if(!row||!sg)return;
+  const k=row.dataset.k,dr=editing[k];if(!dr)return;const g=dr.segs[Number(sg.dataset.i)];if(!g)return;delete dr.err;
+  if(f==="type"){g.type=ev.target.value;g.half=false;if(WORK.includes(g.type))lastType=g.type;if(!WORK.includes(g.type)){g.start="";g.end=""}swapRow(k);return}
+  if(f==="half"){g.half=ev.target.checked;const lv0=row.querySelector(".live");if(lv0)lv0.textContent=fmtH(hoursOf(dr));return}
+  const v=n=>sg.querySelector(`[data-f="${n}"]`).value;
+  g.start=v("sh")?v("sh")+":"+v("sm"):"";g.end=v("eh")?v("eh")+":"+v("em"):"";
+  const lv=row.querySelector(".live");if(lv)lv.textContent=fmtH(hoursOf(dr));
+}
+$("days").addEventListener("change",onField);
+function renderToday(){const t=new Date();t.setHours(0,0,0,0);const b=$("todayBtn"),ok=t.getDay()<5&&t>=MIN;b.disabled=!ok;b.innerHTML=ok?`📍 תיעוד להיום<br><span style="font-weight:800;font-size:15px">${WD[t.getDay()]} ${pad(t.getDate())}/${pad(t.getMonth()+1)}</span>`:`היום ${WD[t.getDay()]}<br><span style="font-weight:400;font-size:13px">אין תיעוד</span>`}
+$("topBtn").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});document.documentElement.scrollTop=0;document.body.scrollTop=0};
+window.addEventListener("scroll",()=>{$("topBtn").style.display=(window.scrollY||document.documentElement.scrollTop)>300?"block":"none"},{passive:true});
+$("todayBtn").onclick=()=>{
+  const t=new Date();t.setHours(0,0,0,0);const k=key(t);
+  cur=new Date(t.getFullYear(),t.getMonth(),1);filt="all";renderFilter();open.add(k);savedOk.delete(k);
+  if(!(entries[k]&&entries[k].segs&&entries[k].segs.length))startEdit(k);
+  renderDays();renderSummary();
+  const el=$("d-"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+};
+$("prev").onclick=()=>{if(cur<=MIN)return;cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);renderDays();renderSummary()};
+$("next").onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);renderDays();renderSummary()};
+function lastMonth(){
+  const nowM=new Date(now.getFullYear(),now.getMonth(),1);let last=nowM;
+  Object.keys(entries).forEach(k=>{const d=new Date(k+"T00:00:00");const m=new Date(d.getFullYear(),d.getMonth(),1);if(m>last)last=m});
+  return last;
+}
+function buildAll(){
+  let s="שעות עבודה - ייצוא מלא (מ-"+fmtD(MIN)+")\n";const last=lastMonth();
+  for(let d=new Date(MIN);d<=last;d=new Date(d.getFullYear(),d.getMonth()+1,1)){
+    const y=d.getFullYear(),m=d.getMonth(),n=new Date(y,m+1,0).getDate(),t=monthTotals(y,m);
+    s+="\n=== "+MN[m]+" "+y+" ===\nסה״כ: "+fmtH(t.t)+" | משרד: "+fmtH(t.o)+" | בית: "+fmtH(t.h)+" | היעדרויות (מחלה וחופש): "+fmtH(t.l)+" | חג: "+fmtH(t.hl)+" | ימי חופש על חשבון החברה: "+t.cdays+"\nימי עבודה: "+t.days+" | ממוצע ליום: "+(t.days?fmtH((t.o+t.h)/t.days):"0:00")+"\n\nשבועות:\n";
+    weeksOf(y,m).forEach(w=>{s+=fmtD(w.start)+" - "+fmtD(w.end)+": "+fmtH(w.tot)+" מתוך "+fmtH(w.target)+" ("+(w.diff<-0.0083?"חסרות "+fmtH(-w.diff):Math.abs(w.diff)<0.0083?"יעד הושלם":"עודף "+fmtH(w.diff))+")\n"});
+    s+="\nימים:\n";
+    for(let i=1;i<=n;i++){const dt=new Date(y,m,i),e=entries[key(dt)],L=segList(e);if(!L.length)continue;
+      s+=fmtD(dt)+" "+WD[dt.getDay()]+": "+L.map(g=>TYPES[g.type]+(g.start&&g.end?" "+g.start+"-"+g.end:"")+" ("+fmtH(g.h)+")").join(" | ")+" | סה״כ "+fmtH(hoursOf(e))+"\n"}
+  }
+  return s.trim();
+}
+function buildCSV(){
+  const rows=[["תאריך","יום","סוג","התחלה","סיום","שעות"]];const last=lastMonth();
+  for(let d=new Date(MIN);d<=last;d=new Date(d.getFullYear(),d.getMonth()+1,1)){
+    const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+    for(let i=1;i<=n;i++){const dt=new Date(d.getFullYear(),d.getMonth(),i);segList(entries[key(dt)]).forEach(g=>rows.push([fmtD(dt),WD[dt.getDay()],TYPES[g.type],g.start||"",g.end||"",g.h.toFixed(2)]))}
+  }
+  return "\ufeff"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+}
+$("exportBtn").onclick=async()=>{const b=$("exportBtn"),ok=await copyText(buildAll());b.textContent=ok?"✅ הכול הועתק":"לא הצלחתי להעתיק";setTimeout(()=>{b.textContent="📤 ייצוא הכל (העתקה)"},2500)};
+$("csvBtn").onclick=async()=>{
+  const b=$("csvBtn"),csv=buildCSV();
+  try{
+    if(window.claude&&typeof window.claude.use==="function"){
+      const dl=await window.claude.use("downloads");
+      if(dl&&typeof dl.save==="function"){await dl.save({filename:"work-hours.csv",data:csv});b.textContent="✅ נשמר";setTimeout(()=>{b.textContent="⬇️ הורדת CSV"},2500);return}
+    }
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download="work-hours.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    b.textContent="✅ הורד";
+  }catch(e){b.textContent="לא הצלחתי להוריד, השתמשי בייצוא"}
+  setTimeout(()=>{b.textContent="⬇️ הורדת CSV"},2500);
+};
+$("linkBtn").onclick=async()=>{const b=$("linkBtn"),ok=await copyText("שעות עבודה\n"+(PAGE_URL||location.href));b.textContent=ok?"✅ הועתק":"לא הצלחתי להעתיק";setTimeout(()=>{b.textContent="🔗 העתקת קישור"},2000)};
+function renderSettings(){
+  $("sStd").value=fmtH(settings.std);$("sThu").value=fmtH(settings.thu);$("sChm").value=fmtH(settings.chm);$("sEve").value=fmtH(settings.eve);
+}
+[["sStd","std"],["sThu","thu"],["sChm","chm"],["sEve","eve"]].forEach(([id,f])=>$(id).addEventListener("change",()=>{settings[f]=parseH($(id).value);renderDays();renderSummary();saveSettings()}));
+
+lsLoad();renderSettings();renderFilter();renderToday();renderSec();renderDays();renderSummary();
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=="function"){setStatus("✓ שמירה מקומית במכשיר זה בלבד");return}
+    const db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){setStatus("✓ שמירה מקומית במכשיר זה בלבד");return}
+    uid=await user.id();dbRef=db;
+    db.collection("data/users/"+uid).onSnapshot(snap=>{
+      const ne={};let ns=null;
+      snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==="settings")ns=v;else if(d.id.startsWith("e-")&&d.id.slice(2)>="2026-10-01"){const nv=norm(v);if(nv)ne[d.id.slice(2)]=nv}});
+      let changed=false;
+      if(JSON.stringify(ne)!==JSON.stringify(entries)){entries=ne;changed=true}
+      if(ns&&JSON.stringify(ns)!==JSON.stringify(settings)){settings={...settings,...ns,count:{...settings.count,...(ns.count||{})}};renderSettings();changed=true}
+      lsSave();
+      setStatus("☁️ מסונכרן");
+      if(changed){renderDays();renderSummary()}
+    },e=>setStatus("✓ שמירה מקומית (שגיאת סנכרון: "+(e&&e.code||"")+")",true));
+  }catch(e){setStatus("✓ שמירה מקומית במכשיר זה בלבד")}
+})();
+</script>
+</body>
+</html>

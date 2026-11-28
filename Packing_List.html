@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה לארוז לחופשה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--tx:#2b2a28;--mut:#7a766f;--ac:#0f766e;--acbg:#d9f0ec;--ln:#e6e1da;--bk:#fff6e0;--bkt:#8a5a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181817;--card:#232321;--tx:#ecebe8;--mut:#a09b93;--ac:#4cc7ba;--acbg:#173b37;--ln:#38362f;--bk:#3a3220;--bkt:#f0c76a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181817;--card:#232321;--tx:#ecebe8;--mut:#a09b93;--ac:#4cc7ba;--acbg:#173b37;--ln:#38362f;--bk:#3a3220;--bkt:#f0c76a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.5 'Heebo',system-ui,Arial,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:24px;margin:6px 0 2px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 12px}
+.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.pc{font-size:15px;color:var(--mut);margin:6px 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;font:500 16px 'Heebo',sans-serif;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.g{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:6px 14px 12px;margin-bottom:12px}
+.gh{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer}
+.gh h2{font-size:19px;margin:0;flex:1}
+.gh span{font-size:14px;color:var(--mut)}
+.it{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--ln)}
+.it input[type=checkbox]{width:24px;height:24px;margin:5px 0 0;accent-color:var(--ac);flex:none}
+.tw{flex:1;min-width:0}
+.t,.b,.add input{width:100%;border:0;border-bottom:1px dashed transparent;background:transparent;color:var(--tx);font:inherit;padding:3px 2px}
+.t:focus,.b:focus,.add input:focus{outline:0;border-bottom-color:var(--ac)}
+.d .t{text-decoration:line-through;color:var(--mut)}
+.b{font-size:15px;color:var(--bkt);background:var(--bk);border-radius:8px;padding:4px 8px;margin-top:4px}
+.b::placeholder{color:var(--mut)}
+.x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
+.add{display:flex;gap:8px;margin-top:8px;border-top:1px solid var(--ln);padding-top:10px}
+.add input{border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.btn{border:0;background:var(--acbg);color:var(--ac);font:500 16px 'Heebo',sans-serif;border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.ft{display:flex;gap:8px;margin-top:6px}
+.hint{font-size:14px;color:var(--mut);margin:0 2px 10px}
+.row{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.row .cp{margin:0;flex:1;height:48px}
+.ex{width:56px;height:48px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:700 30px/1 sans-serif;cursor:pointer;padding:0}
+.ex:active{opacity:.8}
+.btn.on{background:var(--ac);color:#fff}
+.tabs button{font-size:14px;padding:10px 2px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🧳 מה לארוז לחופשה</h1>
+<p class="sub">צ׳ק ליסט מסודר לפי קטגוריות, ברגע האחרון ולפני צ׳ק אאוט</p>
+<div class="row"><button class="btn cp" id="cp">🔗 העתקת קישור</button><button class="ex" id="ex" aria-label="הרחבת הכל">+</button></div>
+<div class="row"><button class="btn cp" id="wk">☀️ מסך דולק</button></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="pc" id="pc"></div>
+<div class="tabs" id="tabs"></div>
+
+<div id="app"></div>
+<div class="ft"><button class="btn" id="rs">נקי את כל הסימונים</button><button class="btn" id="sa">הצגת מה שסימנתי</button></div>
+</div>
+<script>
+var STORAGE_KEY='vacation_packing_v1';
+function G(k,title,arr){return{id:k+Math.random().toString(36).slice(2,7),k:k,title:title,open:1,items:arr.map(function(s){var p=s.split('|');return{t:p[0],b:p[1]||'',d:0}})}}
+var DEF=[
+G('cat','📄 מסמכים וכסף',['תעודת זהות / רישיון נהיגה|צילום בטלפון','כרטיס אשראי|כרטיס נוסף / אפליקציית תשלום','מזומן קטן לטיפים וחניה','אישור הזמנה / פרטי המלון|צילום מסך בטלפון','פרטי איש הקשר של המארגנים']),
+G('cat','👕 ביגוד כללי',['תחתונים (4 זוגות)|זוג נוסף למקרה חירום','גרביים (4 זוגות)','חזיות / גופיות|חלופה נוחה','פיג\'מה|חולצה ישנה + מכנסיים קצרים','ג\'קט / סוודר לערב|צעיף','בגדי ערב אלגנטיים','נעליים נוחות להליכה','נעליים לערב|סנדלים אלגנטיים','נעלי בית / כפכפים לחדר','חגורה','תכשיטים ושעון','משקפי שמש וכובע']),
+G('cat','🏊 בריכה / ספא / ים',['בגד ים|בגד ים שני כדי שיהיה יבש','מגבת (אם לא מסופקת)','כפכפים','שקית לבגד רטוב','תיק קטן לבריכה','קרם הגנה']),
+G('cat','🧴 טואלטיקה',['מברשת שיניים|מברשת חדשה באריזה','משחת שיניים','חוט דנטלי','דאודורנט','שמפו ומרכך (מיניאטורות)','סבון / ג\'ל רחצה','מברשת שיער / מסרק','גומיות וקליפסים','קרם פנים','קרם גוף','מסיר איפור + פדים','מוצרי היגיינה אישית|עוד חבילה בתיק היד','מגבונים לחים','בושם']),
+G('cat','💄 איפור וטיפוח',['איפור יומיומי','איפור לערב','מראה קטנה','מסרק / מייבש שיער אם אין בחדר|מחליק שיער','לק / קובץ ציפורניים']),
+G('cat','💊 בריאות',['תרופות קבועות|מנה לעוד יום נוסף','משכך כאבים','תרופה לבטן / צרבת','אנטיהיסטמין','פלסטרים (נגד שפשופים)','תרופה לבחילות נסיעה','משקפי ראייה / עדשות|עדשות נוספות + נוזל','אטמי אוזניים']),
+G('cat','🔌 אלקטרוניקה',['טלפון','מטען לטלפון|כבל גיבוי','פאוור בנק טעון','אוזניות|אוזניות חוטיות','מטען לשעון','מאריך חשמל קטן / מפצל']),
+G('cat','😴 נוחות ושינה',['מסכת עיניים','כרית נסיעה','ספר / קינדל','מחברת ועט']),
+G('cat','🍎 אוכל ושתייה',['בקבוק מים','חטיפים לדרך|פירות יבשים','תה / קפה אישי','מסטיק / סוכריות נענע']),
+G('cat','👜 תיקים ושקיות',['תיק יד קטן ליום|תיק צד','שקית לכביסה מלוכלכת','שקיות ניילון','מטרייה קטנה']),
+G('day','☀️ יום 1 · נסיעה וערב ראשון',['לבוש נוח לדרך|שכבה נוספת אם קריר','לבוש לארוחת ערב / פעילות ערב|חולצה אחרת','נעליים מתאימות ליום|זוג נוסף','תחתונים וגרביים ליום 1','תיק קטן עם דברים לדרך (מטען, מים, חטיף)']),
+G('day','🌤️ יום 2 · יום מלא וערב מרכזי',['לבוש ליום פעילות|גיבוי: בגד נוח אחר','בגד ים / ספא אם יש|בגד ים שני','לבוש לערב המרכזי|בגד חלופי אם יישפך משהו','נעליים לערב|נעליים נוחות להחלפה','תחתונים וגרביים ליום 2','תכשיטים ואביזרים לערב']),
+G('day','🌙 יום 3 · יום אחרון וחזרה',['לבוש ליום האחרון|גיבוי: בגד של יום 1 שלא התלכלך','לבוש נוח לחזרה','תחתונים וגרביים ליום 3','שקית לבגדים מלוכלכים','בדיקת חדר: מגירות, מקלחת, שקעים, מתחת למיטה']),
+G('last','⏰ לארוז ברגע האחרון (עדיין בשימוש)',['טלפון + מטען שהיו בטעינה בלילה','פאוור בנק','מברשת שיניים ומשחה (אחרי הצחצוח)','דאודורנט וקרם פנים של הבוקר','תרופות של הבוקר','משקפיים / עדשות','שעון ותכשיטים|אם לא עונדת','ארנק ומפתחות','בקבוק מים מלא','מסכת עיניים וכרית אם ישנים איתם','מטען שעון','מגבת / בגד ים שנשארו לייבוש','פרטים אחרונים בבית: חלונות, גז, אשפה, מזגן']),
+];
+var S={g:DEF},showAll=0,wl=null,want=0,view='cat',db=null,ref=null,tm=null,rs=0;
+var NAMES={cat:'לפי קטגוריות',day:'לפי ימים',last:'ברגע האחרון',out:'לפני צ׳ק אאוט'};
+var HINTS={cat:'סמני מה ארוז. אפשר לערוך כל שורה, להוסיף ולמחוק. מה שסימנת נעלם מהרשימה. מה שעדיין בשימוש עד היציאה נמצא בלשונית "ברגע האחרון".',day:'מה לובשים בכל יום, עם גיבוי לכל פריט.',last:'דברים שעדיין בשימוש עד היציאה. לארוז אחרונים.'};
+function load(){try{var j=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('pk1');if(j)S=JSON.parse(j)}catch(e){}}
+function save(){clearTimeout(tm);tm=setTimeout(function(){var j=JSON.stringify(S);try{localStorage.setItem(STORAGE_KEY,j)}catch(e){}
+if(ref)ref.set({json:j}).catch(function(){})},500)}
+function e(t,c,h){var n=document.createElement(t);if(c)n.className=c;if(h!=null)n.textContent=h;return n}
+function stats(k){var a=0,d=0;S.g.forEach(function(g){if(!k||g.k===k)g.items.forEach(function(i){a++;d+=i.d})});return[d,a]}
+function head(){var s=stats(view);var xb=document.getElementById('ex'),ao=S.g.some(function(g){return g.open});xb.textContent=ao?'−':'+';xb.setAttribute('aria-label',ao?'כיווץ הכל':'הרחבת הכל');document.getElementById('pb').style.width=(s[1]?s[0]/s[1]*100:0)+'%';
+document.getElementById('pc').textContent='נשאר לארוז '+(s[1]-s[0])+' מתוך '+s[1];
+var t=document.getElementById('tabs');t.innerHTML='';
+['cat','last','out'].forEach(function(k){var b=e('button',view===k?'on':'',NAMES[k]);b.onclick=function(){view=k;draw()};t.appendChild(b)});
+}
+function draw(){head();var A=document.getElementById('app');A.innerHTML='';
+S.g.forEach(function(g,gi){if(g.k!==view)return;var c=e('div','g'),h=e('div','gh');
+var st=g.items.filter(function(i){return !i.d}).length;if(!showAll&&g.items.length&&!st)return;
+h.appendChild(e('h2','',g.title));h.appendChild(e('span','',showAll?(g.items.length-st)+'/'+g.items.length:String(st)));
+h.onclick=function(){g.open=g.open?0:1;save();draw()};c.appendChild(h);
+if(g.open){g.items.forEach(function(it,ii){if(it.d&&!showAll)return;var r=e('div','it'+(it.d?' d':'')),cb=e('input');cb.type='checkbox';cb.checked=!!it.d;
+cb.onchange=function(){it.d=cb.checked?1:0;save();draw()};
+var w=e('div','tw'),t=e('input','t');t.value=it.t;t.oninput=function(){it.t=t.value;save()};
+w.appendChild(t);
+var x=e('button','x','×');x.setAttribute('aria-label','מחיקה');x.onclick=function(){g.items.splice(ii,1);save();draw()};
+r.appendChild(cb);r.appendChild(w);r.appendChild(x);c.appendChild(r)});
+var ad=e('div','add'),ai=e('input');ai.placeholder='הוסיפי פריט…';
+var ab=e('button','btn','הוספה');
+var go=function(){var v=ai.value.trim();if(!v)return;var dup=S.g.some(function(o){return o!==g&&o.k!=='out'&&g.k!=='out'&&o.items.some(function(i){return nz(i.t)===nz(v)})});if(dup){ai.value='';ai.placeholder='כבר קיים בלשונית אחרת';return}g.items.push({t:v,b:'',d:0});save();draw()};
+ab.onclick=go;ai.onkeydown=function(ev){if(ev.key==='Enter')go()};
+ad.appendChild(ai);ad.appendChild(ab);c.appendChild(ad);
+var dg=e('button','x','מחיקת הקבוצה');dg.style.cssText='font-size:14px;margin-top:6px';
+dg.onclick=function(){S.g.splice(gi,1);save();draw()};c.appendChild(dg)}
+A.appendChild(c)});
+var sv=stats(view);if(!showAll&&sv[1]&&sv[0]===sv[1]){var dn=e('div','g','הכל ארוז 🎉');dn.style.cssText='text-align:center;font-size:19px;padding:16px';A.appendChild(dn)}
+var n=e('div','g'),na=e('div','add');na.style.cssText='border:0;margin:0;padding:8px 0 4px';
+var ni=e('input');ni.placeholder='קבוצה חדשה (למשל: 🎁 מתנות)';var nb=e('button','btn','הוספה');
+var ng=function(){var v=ni.value.trim();if(!v)return;S.g.push({id:'n'+Date.now(),k:view,title:v,open:1,items:[]});save();draw()};
+nb.onclick=ng;ni.onkeydown=function(ev){if(ev.key==='Enter')ng()};na.appendChild(ni);na.appendChild(nb);n.appendChild(na);A.appendChild(n);var od=['cat','last','out'],ix=od.indexOf(view),nr=e('div','row');
+function nb2(j,lab){var b=e('button','btn',lab);b.style.cssText='flex:1;height:48px';b.onclick=function(){view=od[j];draw();window.scrollTo(0,0)};nr.appendChild(b)}
+if(ix>0)nb2(ix-1,'→ '+NAMES[od[ix-1]]);if(ix<2)nb2(ix+1,NAMES[od[ix+1]]+' ←');A.appendChild(nr)}
+document.getElementById('cp').onclick=function(){var b=this,u=window.location.href;
+function ok(){b.textContent='✓ הקישור הועתק';setTimeout(function(){b.textContent='🔗 העתקת קישור'},2000)}
+function fb(){var t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy')}catch(x){}document.body.removeChild(t);if(r)ok();else{b.textContent=u;}}
+try{navigator.clipboard.writeText(u).then(ok,fb)}catch(x){fb()}};
+function nz(s){return String(s).replace(/\s+/g,'')}
+function mig(){if(S.v>=6)return;var DUP=[/^טלפון$/,/מטען לטלפון/,/פאוור בנק/,/^מברשת שיניים/,/^משחת שיניים/,/^דאודורנט/,/^קרם פנים/,/^תרופות קבועות/,/משקפי ראייה/,/^תכשיטים ושעון/,/^בקבוק מים/,/^מסכת עיניים/,/^מטען לשעון/,/^כרית נסיעה/];
+S.g.forEach(function(g){if(g.k==='cat')g.items=g.items.filter(function(i){return !DUP.some(function(r){return r.test(i.t)})});if(g.k==='last')g.items=g.items.filter(function(i){return !/לייבוש/.test(i.t)})});S.g=S.g.filter(function(g){return g.k!=='day'});S.g.forEach(function(g){g.items.forEach(function(i){i.b=''})});S.g=S.g.filter(function(g){return !/בריכה|אוכל ושתייה/.test(g.title)});
+S.g.forEach(function(g){if(/תיקים/.test(g.title)&&!g.items.some(function(i){return /בקבוק מים/.test(i.t)}))g.items.unshift({t:'בקבוק מים',b:'',d:0});
+g.items=g.items.filter(function(i){return !/בגד ים \/ ספא אם יש/.test(i.t)})});var LS=[];S.g.forEach(function(g){if(g.k==='last')g.items.forEach(function(i){LS.push(nz(i.t))})});
+S.g.forEach(function(g){if(g.k==='cat')g.items=g.items.filter(function(i){var a=nz(i.t);return !LS.some(function(b){return a===b||(Math.min(a.length,b.length)>=4&&(a.indexOf(b)>=0||b.indexOf(a)>=0))})})});if(!S.g.some(function(g){return g.k==='out'}))S.g=S.g.concat([G('out','🛁 מהמקלחת והכיור',['מברשת שיניים','משחת שיניים','מברשת שיער / מסרק','קרם לשיער','שמפו ומרכך','סבון / ג׳ל רחיצה','דאודורנט','קרם פנים ומסיר איפור','גומיות וקליפסים','מייבש / מחליק שיער אם הבאת']),G('out','🔌 מהשקעים ומהשולחן',['מטען טלפון (ליד המיטה)','מטען לשעון','פאוור בנק','אוזניות','מאריך חשמל']),G('out','👕 מהארון ומהמיטה',['כל הבגדים מהארון ומהמגירות','פיג׳מה (מתחת לכרית)','נעלי בית וכפכפים','ג׳קט / סודר','תכשיטים ושעון','משקפיים / עדשות','מסכת עיניים וכרית נסיעה','שקית כביסה מלוכלכת ארוזה']),G('out','✅ בדיקה אחרונה',['כספת ריקה (מסמכים, מזומן, כרטיס אשראי)','מתחת למיטה ומאחורי הדלת','בדיקת המקרר והמיני בר','מפתח החדר מוחזר','סבב אחרון בחדר לפני שיוצאים'])]);S.v=6;save()}
+document.getElementById('rs').onclick=function(){var b=this;if(!rs){rs=1;b.textContent='בטוחה? לחצי שוב';setTimeout(function(){rs=0;b.textContent='נקי את כל הסימונים'},3000);return}
+rs=0;b.textContent='נקי את כל הסימונים';S.g.forEach(function(g){g.items.forEach(function(i){i.d=0})});save();draw()};
+document.getElementById('sa').onclick=function(){showAll=showAll?0:1;this.textContent=showAll?'הסתרת מה שסימנתי':'הצגת מה שסימנתי';draw()};
+var wkb=document.getElementById('wk');
+function wkSet(o){wkb.classList.toggle('on',!!o);wkb.textContent=o?'☀️ המסך נשאר דולק':'☀️ מסך דולק'}
+async function acq(){try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',function(){wl=null});return 1}catch(x){return 0}}
+wkb.onclick=async function(){if(want){want=0;try{if(wl)await wl.release()}catch(x){}wl=null;wkSet(0);return}
+if(await acq()){want=1;wkSet(1)}else{wkb.textContent='☀️ לא נתמך כאן';setTimeout(function(){wkSet(0)},2500)}};
+document.addEventListener('visibilitychange',function(){if(want&&!wl&&document.visibilityState==='visible')acq()});
+function setAll(v){S.g.forEach(function(g){g.open=v});save();draw()}
+document.getElementById('ex').onclick=function(){setAll(S.g.some(function(g){return g.open})?0:1)};
+load();mig();draw();
+(async function(){try{if(typeof claude==='undefined'||typeof claude.use!=='function')return;var d=await claude.use('db');if(!d)return;ref=d.doc('checklist/main');
+var to=new Promise(function(r){setTimeout(function(){r(null)},10000)});
+var s=await Promise.race([ref.get(),to]);
+if(s&&s.exists){var j=s.data().json;if(j){S=JSON.parse(j);mig();try{localStorage.setItem(STORAGE_KEY,j)}catch(x){}draw()}}
+else{save()}}catch(x){ref=null}})();
+</script>
+</body>
+</html>

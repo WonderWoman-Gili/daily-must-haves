@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מטלות</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#6b7385;--bd:#e3e6ee;--ac:#4f46e5;--acx:#fff;--hi:#e5484d;--md:#f5a524;--lo:#3fa66b;
+--s-new:#6b7385;--s-prog:#3b82f6;--s-wait:#f5a524;--s-appr:#a855f7;--s-done:#3fa66b;--inp:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131b;--card:#1a1f2b;--tx:#e8ebf3;--mu:#98a1b5;--bd:#2a3142;--ac:#7c83ff;--acx:#10131b;--inp:#141824}}
+:root[data-theme="dark"]{--bg:#10131b;--card:#1a1f2b;--tx:#e8ebf3;--mu:#98a1b5;--bd:#2a3142;--ac:#7c83ff;--acx:#10131b;--inp:#141824}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+h1{font-size:20px;margin:0}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.btn{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn.del{background:transparent;color:var(--hi);border:1px solid var(--hi)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.sum{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.big{font-size:34px;font-weight:700;line-height:1}
+.big small{display:block;font-size:12px;font-weight:400;color:var(--mu);margin-top:4px}
+.bar{flex:1;min-width:200px}
+.track{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bd)}
+.track div{height:100%;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:5px;color:var(--mu)}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend b{color:var(--tx)}
+.tbl{overflow-x:auto;padding:0}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:14px}
+th{text-align:right;color:var(--mu);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.subj{background:none;border:0;padding:0;cursor:pointer;text-align:right;font-weight:600;color:var(--ac);text-decoration:underline;text-decoration-color:transparent}
+.subj:hover{text-decoration-color:var(--ac)}
+.done .subj{text-decoration:line-through;color:var(--mu)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.pr{font-weight:600}
+.pr.h{color:var(--hi)}.pr.m{color:var(--md)}.pr.l{color:var(--lo)}
+.note{color:var(--mu);max-width:240px;white-space:pre-wrap;word-break:break-word}
+.empty{text-align:center;color:var(--mu);padding:28px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.modal{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;width:100%;max-width:460px;max-height:100%;overflow:auto}
+.modal h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.modal input,.modal select,.modal textarea{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts .sp{flex:1}
+.flt{display:flex;flex-direction:column;gap:8px;padding:12px}
+.fr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fl{font-size:13px;color:var(--mu);min-width:52px}
+.chip{background:transparent;border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.fi{font-size:13px;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.fi button{background:none;border:0;color:var(--ac);cursor:pointer;text-decoration:underline;font-size:13px}
+.foot{color:var(--mu);font-size:12px;text-align:center;margin-top:6px}
+
+button,select,input,textarea{touch-action:manipulation}
+.fr>span:last-child{flex:1;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.fr>span:last-child::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap}
+tbody tr{cursor:pointer}
+@media (hover:hover){tbody tr:hover{background:var(--bg)}}
+@media (max-width:640px){
+ .wrap{padding:12px 12px 90px}
+ h1{font-size:18px}
+ .big{font-size:30px}
+ .tbl{overflow:visible}
+ table,tbody{display:block;min-width:0;width:100%}
+ thead{display:none}
+ tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px;border-bottom:1px solid var(--bd)}
+ tbody tr:last-child{border-bottom:0}
+ td{padding:0;border:0;font-size:14px}
+ td:nth-child(1){flex:0 0 100%;order:1}
+ td:nth-child(1) .subj{font-size:16px;text-decoration:none}
+ td:nth-child(3){order:2}
+ td:nth-child(2){order:3}
+ td:nth-child(2)::before{content:"👤 "}
+ td:nth-child(4){order:4}
+ td:nth-child(4)::before{content:"עדיפות "; color:var(--mu);font-weight:400}
+ td:nth-child(5){order:5;color:var(--mu)}
+ td:nth-child(5):not(:empty)::before{content:"📅 "}
+ td:nth-child(7){order:7;flex:0 0 100%;max-width:none}
+ td:nth-child(7):empty{display:none}
+ td:nth-child(6){order:6}
+ td:nth-child(6)::before{content:"🛠 "}
+ td.nobody{display:none}
+ td.empty{flex:0 0 100%}
+ #add{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;border-radius:999px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+ .ov{align-items:flex-end;padding:0}
+ .modal{max-width:none;border-radius:18px 18px 0 0;max-height:92%;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+ .modal input,.modal select,.modal textarea{font-size:16px;padding:12px}
+ .acts .btn{padding:12px 16px}
+ .chip{padding:7px 14px;font-size:14px}
+}
+#q{flex:1;min-width:0;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font-size:16px}
+tbody tr.histrow{cursor:default;background:var(--bg)}
+.histrow td{font-weight:700;color:var(--mu);font-size:13px;padding:8px 12px}
+.done{opacity:.75}
+@media (max-width:640px){tbody tr.histrow{padding:8px 14px}.histrow td{flex:0 0 100%}}
+.dbtn{width:100%;text-align:right;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:9px;font-size:16px;cursor:pointer}
+#cal{display:none;margin-top:8px;border:1px solid var(--bd);border-radius:12px;padding:8px;background:var(--inp)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:600}
+.ch button,.cf button{background:none;border:0;color:var(--ac);cursor:pointer;font-size:18px;padding:4px 12px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cg .dl{font-size:12px;color:var(--mu);padding:2px 0}
+.cg button{min-height:38px;border:0;background:transparent;border-radius:50%;font-size:15px;cursor:pointer;color:var(--tx);padding:0}
+.cg button.sel{background:var(--ac);color:var(--acx);font-weight:700}
+.cg button.td{outline:1px solid var(--ac)}
+.cf{display:flex;justify-content:space-between;margin-top:6px}
+.cf button{font-size:14px}
+.sj{display:flex;align-items:center;gap:8px}
+.rchk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);background:transparent;color:transparent;font-size:15px;line-height:1;cursor:pointer;padding:0}
+.rchk.on{background:var(--s-done);border-color:var(--s-done);color:#fff}
+.dly{font-size:12px;color:var(--mu);white-space:nowrap}
+.tg{display:flex!important;align-items:center;gap:8px;font-size:14px!important;color:var(--tx)!important;margin-top:12px}
+.tg input{width:auto!important}
+#toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;gap:16px;align-items:center;z-index:20;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+#toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.edt{margin-inline-start:auto;background:none;border:1px solid var(--bd);border-radius:8px;color:var(--mu);font-size:12px;padding:3px 8px;cursor:pointer}
+tr.done .subj{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mu)}
+@media (max-width:640px){tr.done td:nth-child(1) .subj{text-decoration:line-through;text-decoration-thickness:2px}}
+.dly{background:var(--bd);color:var(--tx);padding:1px 8px;border-radius:999px;font-size:12px}
+.grp0 td{color:var(--hi)!important}
+.grp1 td{color:var(--ac)!important;font-size:14px!important}
+tr.today{background:color-mix(in srgb,var(--ac) 9%,transparent)}
+tr[class*="grp"] td{font-size:20px!important;font-weight:800!important;padding:14px 12px 8px!important;border-bottom:2px solid var(--bd)}
+tr.grp1 td{border-bottom-color:var(--ac)}
+tr.histrow:not([class*="grp"]) td{font-size:16px;padding:12px 12px 8px}
+@media (max-width:640px){tr[class*="grp"] td{padding:10px 0 6px!important}tbody tr[class*="grp"]{padding:8px 14px 0}}
+.subj{font-size:18px;line-height:1.35}
+@media (max-width:640px){tbody td:nth-child(1) .subj{font-size:19px}}
+td.nobody{color:var(--mu)}
+.hw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clrdone{background:transparent;border:1px solid var(--bd);border-radius:999px;color:var(--tx);font-size:13px;font-weight:600;padding:5px 12px;cursor:pointer;white-space:nowrap}
+tr.histrow.dayd td{font-size:17px;font-weight:700;color:var(--tx);padding:12px 12px 4px;border-bottom:1px solid var(--bd)}
+.duel{font-size:12px;color:var(--ac);font-weight:600;margin-top:2px}
+.duet{margin-top:6px;font-size:14px;color:var(--ac);font-weight:600;min-height:1em}
+.modal input[readonly]{color:var(--ac);font-weight:700}
+tr.histmain td{font-size:24px!important;font-weight:800!important;padding:18px 12px 12px!important;color:var(--s-done)!important;background:color-mix(in srgb,var(--s-done) 14%,transparent);border-top:4px solid var(--s-done);border-bottom:0}
+@media (max-width:640px){tbody tr.histmain{margin-top:18px;padding:0 14px}tr.histmain td{padding:14px 0 10px!important}}
+.drg{flex:none;background:none;border:0;color:var(--mu);font-size:20px;line-height:1;padding:8px 6px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;letter-spacing:-3px}
+tr.dragging{opacity:.45}
+tr.dropb{box-shadow:inset 0 3px 0 var(--ac)}
+tr.dropa{box-shadow:inset 0 -3px 0 var(--ac)}
+.nline{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px dashed var(--bd)}
+.nline:first-child{border-top:0;padding-top:0}
+.nnum{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ac);color:var(--acx);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📋 מטלות</h1>
+<div style="display:flex;gap:8px">
+<button class="btn sec" id="theme" aria-label="מצב תצוגה">🌓</button>
+<button class="btn" id="add">+ מטלה</button>
+</div>
+</header>
+
+<div class="card sum">
+<div class="big"><span id="pdone">0%</span><small>הושלם</small></div>
+<div class="bar"><div class="track" id="track"></div><div class="legend" id="legend"></div></div>
+</div>
+
+<div class="card flt">
+<div class="fr"><span class="fl">עבור מי</span><span id="c-who"></span></div>
+<div class="fr"><span class="fl">סטטוס</span><span id="c-st"></span></div>
+<div class="fr"><span class="fl">עדיפות</span><span id="c-pr"></span></div>
+<div class="fr"><span class="fl">חיפוש</span><input id="q" type="search" placeholder="חיפוש בנושא, בהערות או גורם מטפל"></div>
+<div class="fi"><span id="cnt"></span><button id="all" type="button" class="clrdone" style="font-size:24px;line-height:1;width:40px;height:40px;padding:0;border:1px solid var(--bd);border-radius:50%;background:transparent;color:var(--tx);text-decoration:none;display:inline-flex;align-items:center;justify-content:center" aria-label="כווץ הכל">−</button> <button id="clr" style="display:none">נקי סינון</button></div>
+</div>
+
+<div class="card tbl">
+<table>
+<thead><tr><th>נושא</th><th>עבור מי</th><th>סטטוס</th><th>עדיפות</th><th>תאריך</th><th>גורם מטפל</th><th>הערות</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+<div class="foot" id="foot"></div>
+</div>
+
+<div id="toast"></div>
+<div class="ov" id="ov">
+<div class="modal" role="dialog" aria-modal="true">
+<h2 id="mt">מטלה חדשה</h2>
+<label for="f-subj">נושא</label>
+<input id="f-subj" placeholder="מה צריך לעשות?">
+<div class="row">
+<div><label for="f-who">עבור מי</label><select id="f-who"><option>אני</option><option>בן/בת זוג</option></select></div>
+<div><label>תאריך</label><button type="button" class="dbtn" id="dbtn"></button><input type="hidden" id="f-date"></div>
+</div>
+<div id="cal"></div>
+<div id="nd-wrap"><label for="f-days">ימים לטיפול (לא חובה)</label><input id="f-days" type="number" inputmode="numeric" min="0" max="3650" placeholder="לדוגמה 3"><label for="due-fld">תאריך ביצוע</label><input id="due-fld" readonly placeholder="יתמלא אוטומטית לפי הימים"></div>
+<div class="row">
+<div><label for="f-st">סטטוס</label><select id="f-st"></select></div>
+<div><label for="f-pr">עדיפות</label><select id="f-pr"><option value="h">גבוהה</option><option value="m">בינונית</option><option value="l">נמוכה</option></select></div>
+</div>
+<div id="by-wrap"><label for="f-by">גורם מטפל (לא חובה)</label>
+<input id="f-by" placeholder="הקלידי שם, אפשר להשאיר ריק" autocomplete="off"></div>
+<label for="f-note">הערות</label>
+<textarea id="f-note" rows="3"></textarea>
+<label class="tg"><input type="checkbox" id="f-daily"> מטלה יומית (לחיצה על השורה מסמנת הושלם, ולחיצה נוספת מחזירה)</label>
+<div class="acts">
+<button class="btn" id="save">שמירה</button>
+<button class="btn sec" id="cancel">ביטול</button>
+<span class="sp"></span>
+<button class="btn del" id="del">מחיקה</button>
+</div>
+</div>
+</div>
+
+<script>
+const STATUS=[
+ {k:"new",t:"חדש",c:"var(--s-new)"},
+ {k:"prog",t:"בדיקה נוספת",c:"var(--s-prog)"},
+ {k:"wait",t:"ממתינה לתשובה",c:"var(--s-wait)"},
+ {k:"appr",t:"ממתינה לביצוע",c:"var(--s-appr)"},
+ {k:"done",t:"הושלם",c:"var(--s-done)"}
+];
+const PR={h:"גבוהה",m:"בינונית",l:"נמוכה"};
+const $=id=>document.getElementById(id);
+let flt={who:"אני",st:"",pr:"",q:"",sort:"date"};
+let items=[],editId=null,store=null,mode="local";
+
+/* drag to reorder (same day + same priority) */
+let drag=null;
+function startDrag(e,tr,t){
+  if(e.button!=null&&e.button>0)return;
+  e.preventDefault();e.stopPropagation();
+  drag={tr,t,gk:tr.dataset.gk,target:null,after:false};
+  tr.classList.add("dragging");
+  try{e.target.setPointerCapture(e.pointerId)}catch(x){}
+  window.addEventListener("pointermove",dragMove,{passive:false});
+  window.addEventListener("pointerup",dragEnd);
+  window.addEventListener("pointercancel",dragCancel);
+}
+function clearMarks(){document.querySelectorAll("tr.dropb,tr.dropa").forEach(r=>r.classList.remove("dropb","dropa"))}
+function dragMove(e){
+  if(!drag)return;
+  e.preventDefault();
+  const y=e.clientY;
+  if(y<70)window.scrollBy(0,-14);else if(y>innerHeight-70)window.scrollBy(0,14);
+  clearMarks();
+  const el=document.elementFromPoint(e.clientX,y);
+  const r=el&&el.closest?el.closest("tr"):null;
+  if(!r||r===drag.tr||r.dataset.gk!==drag.gk){drag.target=null;return}
+  const b=r.getBoundingClientRect();
+  drag.target=r;drag.after=y>b.top+b.height/2;
+  r.classList.add(drag.after?"dropa":"dropb");
+}
+function dragCancel(){endDrag(false)}
+function dragEnd(){endDrag(true)}
+function endDrag(ok){
+  if(!drag)return;
+  window.removeEventListener("pointermove",dragMove);window.removeEventListener("pointerup",dragEnd);window.removeEventListener("pointercancel",dragCancel);
+  const d=drag;drag=null;clearMarks();d.tr.classList.remove("dragging");
+  if(!ok||!d.target)return;
+  const ids=[...document.querySelectorAll("tr")].filter(r=>r.dataset.gk===d.gk).map(r=>r.dataset.id).filter(id=>id!==d.t.id);
+  let i=ids.indexOf(d.target.dataset.id);if(i<0)return;
+  if(d.after)i++;
+  ids.splice(i,0,d.t.id);
+  ids.forEach((id,n)=>{const it=items.find(x=>x.id===id);if(it&&it.ord!==n*10)put({...it,ord:n*10})});
+}
+/* collapse state */
+let collapsed=new Set();let firstColl=false,snapSeen=false;
+try{collapsed=new Set(JSON.parse(localStorage.getItem("col")||"[]"))}catch(e){}
+function togg(k){collapsed.has(k)?collapsed.delete(k):collapsed.add(k);try{localStorage.setItem("col",JSON.stringify([...collapsed]))}catch(e){}render()}
+$("all").onclick=()=>{const ks=window._keys||[];const ac=ks.length&&ks.every(k=>collapsed.has(k));if(ac){ks.forEach(k=>collapsed.delete(k));collapsed.delete("h")}else ks.forEach(k=>collapsed.add(k));try{localStorage.setItem("col",JSON.stringify([...collapsed]))}catch(e){}render()};
+/* toast + quick toggle */
+let toastT=null;
+function toast(msg,undo){
+  const t=$("toast");t.textContent="";
+  const sp=document.createElement("span");sp.textContent=msg;t.appendChild(sp);
+  if(undo){const b=document.createElement("button");b.type="button";b.textContent="ביטול";b.onclick=()=>{undo();t.style.display="none"};t.appendChild(b)}
+  t.style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>{t.style.display="none"},6000);
+}
+async function clearDone(list){
+  if(!list.length)return;
+  const snap=list.map(x=>({...x}));
+  await Promise.all(snap.map(x=>remove(x.id)));
+  toast("נמחקו "+snap.length+" מטלות שהושלמו",()=>snap.forEach(x=>put(x)));
+}
+function toggleDone(t){
+  const st=t.status==="done"?"new":"done";
+  put({...t,status:st});
+  toast(st==="done"?"✓ סומנה כהושלמה":"↩ הוחזרה לפתוח",()=>put({...t}));
+}
+/* theme */
+const root=document.documentElement;
+function syncThemeBtn(){
+  const isDark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  $("theme").textContent=isDark?"☀️":"🌙";
+}
+try{const t=localStorage.getItem("theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+syncThemeBtn();
+$("theme").onclick=()=>{
+  const isDark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  const nx=isDark?"light":"dark";
+  root.setAttribute("data-theme",nx);
+  syncThemeBtn();
+  try{localStorage.setItem("theme",nx)}catch(e){}
+};
+
+STATUS.forEach(s=>{const o=document.createElement("option");o.value=s.k;o.textContent=s.t;$("f-st").appendChild(o)});
+
+/* storage: shared db if available, else local browser */
+function localLoad(){try{return JSON.parse(localStorage.getItem("tasks")||"[]")}catch(e){return[]}}
+function localSave(){try{localStorage.setItem("tasks",JSON.stringify(items))}catch(e){}}
+async function init(){
+  items=localLoad();render();
+  try{
+    if(!window.claude||typeof window.claude.use!=="function")return;
+    const db=await window.claude.use("db");
+    if(!db)return;
+    store=db.collection("tasks");mode="db";
+    store.onSnapshot(snap=>{
+      items=snap.docs.map(d=>({id:d.id,...d.data()}));if(!snapSeen){snapSeen=true;firstColl=false}
+      localSave();
+      render();
+    },()=>{mode="local"});
+  }catch(e){}
+}
+async function put(t){
+  const idx=items.findIndex(x=>x.id===t.id);
+  if(idx>=0)items[idx]=t;else items.push(t);
+  localSave();
+  render();
+  if(mode==="db"&&store){
+    const {id,...data}=t;
+    try{await store.doc(id).set(data)}catch(e){}
+  }
+}
+async function remove(id){
+  items=items.filter(x=>x.id!==id);
+  localSave();
+  render();
+  if(mode==="db"&&store){
+    try{await store.doc(id).delete()}catch(e){}
+  }
+}
+
+/* render */
+function eff(t){return t.date||""}
+function fmtW(d){return d?"יום "+["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"][new Date(d+"T00:00:00").getDay()]+" · "+fmt(d):""}
+function fmt(d){if(!d)return"";const [y,m,da]=d.split("-");return da+"/"+m+"/"+y}
+function render(){
+  const body=$("body");body.textContent="";
+  chips();
+  const vis=items.filter(t=>(!flt.who||t.who===flt.who)&&(!flt.st||(t.status||"new")===flt.st)&&(!flt.pr||t.pr===flt.pr)&&(!flt.q||((t.subj||"")+" "+(t.note||"")+" "+(t.by||"")).includes(flt.q)));
+  const on=!!(flt.st||flt.pr||flt.q);
+  $("cnt").textContent=vis.length+" מטלות"+(flt.who?" של "+flt.who:" (שנינו)")+(on?" (מסונן)":"");
+  $("clr").style.display=on?"":"none";
+  const todayS=ymd(new Date());
+  const tm=new Date();tm.setDate(tm.getDate()+1);const tomS=ymd(tm);
+  const bk=t=>{const e=eff(t);return !e?"9":(e<todayS&&(t.status||"new")==="new")?"0":e};
+  const WD=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+  const gl=k=>{
+    if(k==="0")return "⚠️ באיחור";
+    if(k==="9")return "ללא תאריך";
+    const d=new Date(k+"T00:00:00"),lab="יום "+WD[d.getDay()]+" · "+k.slice(8)+"/"+k.slice(5,7)+"/"+k.slice(0,4);
+    return (k===todayS?"📌 היום · ":k===tomS?"📅 מחר · ":"📅 ")+lab;
+  };
+  const sorted=[...vis].sort((a,b)=>{
+    const ad=a.status==="done",bd=b.status==="done";
+    if(ad!==bd)return ad?1:-1;
+    if(ad&&bd)return eff(b).localeCompare(eff(a));
+    const ka=bk(a),kb=bk(b);if(ka!==kb)return ka<kb?-1:1;
+    const po={h:0,m:1,l:2};
+    const dc=(eff(a)||"9999").localeCompare(eff(b)||"9999");
+    const pc=po[a.pr]-po[b.pr];
+    return pc||dc||((a.ord==null?1e12:a.ord)-(b.ord==null?1e12:b.ord))||(a.id<b.id?-1:1);
+  });
+  if(!sorted.length){
+    const tr=document.createElement("tr"),td=document.createElement("td");
+    td.colSpan=7;td.className="empty";td.textContent="אין מטלות"+(flt.who?" של "+flt.who:"")+(flt.st||flt.pr?" שמתאימות לסינון":" עדיין");
+    tr.appendChild(td);body.appendChild(tr);
+  }
+  let lastB=null;const keys=[];const nb={};sorted.forEach(x=>{if(x.status!=="done"){const k=bk(x);nb[k]=(nb[k]||0)+1}});
+  let lastD=null;const ndd={};sorted.forEach(x=>{if(x.status==="done"){const k=eff(x);ndd[k]=(ndd[k]||0)+1}});
+  let hist=false;const nd=sorted.filter(x=>x.status==="done").length;
+  sorted.forEach(t=>{
+    if(t.status!=="done"){const k=bk(t);if(k!==lastB){lastB=k;const gr=document.createElement("tr");gr.className="histrow grp"+(k==="0"?"0":k===todayS?"1":"x");const gd=document.createElement("td");gd.colSpan=7;gd.textContent=(collapsed.has("o"+k)?"◀ ":"▼ ")+gl(k)+" ("+nb[k]+")";gr.style.cursor="pointer";gr.onclick=()=>togg("o"+k);keys.push("o"+k);gr.appendChild(gd);body.appendChild(gr)}}
+    if(t.status==="done"&&!hist){hist=true;const hr=document.createElement("tr");hr.className="histrow histmain";const hd=document.createElement("td");hd.colSpan=7;const hw=document.createElement("div");hw.className="hw";
+    const ht=document.createElement("span");ht.textContent=(collapsed.has("h")?"◀ ":"▼ ")+"✅ הושלמו · היסטוריה ("+nd+")";hr.style.cursor="pointer";hr.onclick=()=>togg("h");
+    const cb=document.createElement("button");cb.type="button";cb.className="clrdone";cb.textContent="🧹 ניקוי הושלמו";
+    cb.onclick=e=>{e.stopPropagation();clearDone(sorted.filter(x=>x.status==="done"))};
+    hw.appendChild(ht);hw.appendChild(cb);hd.appendChild(hw);hr.appendChild(hd);body.appendChild(hr)}
+    if(t.status==="done"&&!collapsed.has("h")){const k=eff(t);if(k!==lastD){lastD=k;
+      const dr=document.createElement("tr");dr.className="histrow dayd";const dd=document.createElement("td");dd.colSpan=7;
+      dr.style.cursor="pointer";dr.onclick=()=>togg("d"+k);keys.push("d"+k);dd.textContent=(collapsed.has("d"+k)?"◀ ":"▼ ")+(k?"יום "+WD[new Date(k+"T00:00:00").getDay()]+" · "+fmt(k):"ללא תאריך")+" ("+ndd[k]+")";
+      dr.appendChild(dd);body.appendChild(dr)}}
+    const s=STATUS.find(x=>x.k===t.status)||STATUS[0];
+    const tr=document.createElement("tr");if(t.status==="done")tr.className="done";else if(bk(t)===todayS)tr.className="today";
+    tr.onclick=()=>{t.daily?toggleDone(t):openM(t.id)};const c=[];
+    const td1=document.createElement("td"),b=document.createElement("button");
+    b.className="subj";b.textContent=t.subj||"(ללא נושא)";const w=document.createElement("div");w.className="sj";
+        w.appendChild(b);
+    if(t.daily){if(t.status!=="done"){const r=document.createElement("span");r.className="dly";r.textContent="🔁 יומית";w.appendChild(r)}
+      const ed=document.createElement("button");ed.type="button";ed.className="edt";ed.textContent="✎ עריכה";ed.onclick=e=>{e.stopPropagation();openM(t.id)};w.appendChild(ed)}
+    if(t.status!=="done"){const h=document.createElement("button");h.type="button";h.className="drg";h.textContent="⋮⋮";h.setAttribute("aria-label","גרירה לשינוי סדר");h.onclick=e=>e.stopPropagation();h.onpointerdown=e=>startDrag(e,tr,t);w.insertBefore(h,w.firstChild)}
+    td1.appendChild(w);c.push(td1);
+    const td2=document.createElement("td");td2.textContent=t.who||"";c.push(td2);
+    const td3=document.createElement("td"),p=document.createElement("span");
+    p.className="pill";p.style.background=s.c;p.textContent=s.t;td3.appendChild(p);c.push(td3);
+    const td4=document.createElement("td");td4.className="pr "+(t.pr||"m");td4.textContent=PR[t.pr]||"";c.push(td4);
+    const td5=document.createElement("td");td5.textContent=fmt(t.date);
+    if(t.due){const dv=document.createElement("div");dv.className="duel";dv.textContent="⏳ תאריך ביצוע: "+fmtW(t.due)+((t.days!==""&&t.days!=null)?" ("+t.days+" ימים)":"");td5.appendChild(dv)}
+    c.push(td5);
+    const tdb=document.createElement("td");tdb.textContent=t.daily?"":(t.by||"ללא");if(t.daily||!t.by)tdb.className="nobody";c.push(tdb);
+    const td6=document.createElement("td");td6.className="note";{const nl=(t.note||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+      if(nl.length>1){nl.forEach((x,i)=>{const d=document.createElement("div");d.className="nline";const nb=document.createElement("span");nb.className="nnum";nb.textContent=i+1;d.appendChild(nb);d.appendChild(document.createTextNode(x));td6.appendChild(d)})}else td6.textContent=t.note||""}c.push(td6);
+    const ck=t.status==="done"?"d"+eff(t):"o"+bk(t);
+    tr.dataset.gk=ck+"|"+(t.pr||"m");tr.dataset.id=t.id;
+    c.forEach(x=>tr.appendChild(x));
+    if(!(collapsed.has(ck)||(t.status==="done"&&collapsed.has("h"))))body.appendChild(tr);
+  });
+  window._keys=keys;if(!firstColl&&items.length){firstColl=true;keys.forEach(k=>collapsed.add(k));collapsed.delete("o"+todayS);setTimeout(render,0)}{const ac=keys.length&&keys.every(k=>collapsed.has(k));$("all").textContent=ac?"+":"−";$("all").setAttribute("aria-label",ac?"הרחב הכל":"כווץ הכל");$("all").title=ac?"הרחב הכל":"כווץ הכל";$("all").style.display=keys.length?"":"none"}
+  summary();
+  $("foot").textContent=mode==="db"?"נשמר ומסתנכרן אוטומטית":"נשמר בדפדפן הזה בלבד";
+}
+function summary(){
+  const n=items.length,tr=$("track"),lg=$("legend");tr.textContent="";lg.textContent="";
+  const done=items.filter(x=>x.status==="done").length;
+  $("pdone").textContent=(n?Math.round(done/n*100):0)+"%";
+  STATUS.forEach(s=>{
+    const k=items.filter(x=>(x.status||"new")===s.k).length;
+    const pc=n?Math.round(k/n*100):0;
+    const seg=document.createElement("div");seg.style.width=(n?k/n*100:0)+"%";seg.style.background=s.c;tr.appendChild(seg);
+    const sp=document.createElement("span"),i=document.createElement("i"),bb=document.createElement("b");
+    i.style.background=s.c;bb.textContent=k+" ("+pc+"%)";
+    sp.appendChild(i);sp.appendChild(document.createTextNode(s.t+" "));sp.appendChild(bb);lg.appendChild(sp);
+  });
+}
+
+/* filters */
+function chipRow(id,key,opts,noAll){
+  const box=$(id);box.textContent="";
+  (noAll?opts:[["","הכל"],...opts]).forEach(([v,t])=>{
+    const b=document.createElement("button");b.className="chip"+(flt[key]===v?" on":"");b.textContent=t;
+    b.onclick=()=>{flt[key]=v;render()};box.appendChild(b);
+  });
+}
+function chips(){
+  chipRow("c-who","who",[["אני","אני"],["בן/בת זוג","בן/בת זוג"],["","כולם"]],true);
+  chipRow("c-st","st",STATUS.map(s=>[s.k,s.t]));
+  chipRow("c-pr","pr",[["h","גבוהה"],["m","בינונית"],["l","נמוכה"]]);
+}
+$("clr").onclick=()=>{flt.st="";flt.pr="";flt.q="";$("q").value="";render()};
+$("q").oninput=e=>{flt.q=e.target.value.trim();render()};
+
+/* calendar */
+const MN=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+let cal={y:0,m:0};
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mk(tag,cls,txt,fn){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(fn){e.type="button";e.onclick=fn}return e}
+function closeCal(){$("cal").style.display="none"}
+function addDays(v,n){const d=new Date(v+"T00:00:00");d.setDate(d.getDate()+n);return ymd(d)}
+function curDue(){const v=$("f-date").value,n=parseInt($("f-days").value,10);return(v&&n>=0)?addDays(v,n):""}
+function updDue(){const d=curDue();$("due-fld").value=d?fmtW(d):""}
+function updDate(){updDue();const v=$("f-date").value;$("dbtn").textContent=v?"📅 "+fmt(v):"📅 בחירת תאריך";closeCal()}
+function drawCal(){
+  const box=$("cal");box.textContent="";
+  const hd=mk("div","ch");
+  hd.appendChild(mk("button",null,"→",()=>{cal.m--;if(cal.m<0){cal.m=11;cal.y--}drawCal()}));
+  hd.appendChild(mk("span",null,MN[cal.m]+" "+cal.y));
+  hd.appendChild(mk("button",null,"←",()=>{cal.m++;if(cal.m>11){cal.m=0;cal.y++}drawCal()}));
+  box.appendChild(hd);
+  const g=mk("div","cg");
+  ["א","ב","ג","ד","ה","ו","ש"].forEach(l=>g.appendChild(mk("div","dl",l)));
+  const first=new Date(cal.y,cal.m,1).getDay(),n=new Date(cal.y,cal.m+1,0).getDate();
+  for(let i=0;i<first;i++)g.appendChild(mk("div"));
+  const cur=$("f-date").value,today=ymd(new Date());
+  for(let d=1;d<=n;d++){
+    const v=ymd(new Date(cal.y,cal.m,d));
+    const b=mk("button",(v===cur?"sel":"")+(v===today?" td":""),String(d),()=>{$("f-date").value=v;updDate()});
+    g.appendChild(b);
+  }
+  box.appendChild(g);
+  const ft=mk("div","cf");
+  ft.appendChild(mk("button",null,"היום",()=>{$("f-date").value=today;updDate()}));
+  ft.appendChild(mk("button",null,"ניקוי תאריך",()=>{$("f-date").value="";updDate()}));
+  box.appendChild(ft);
+}
+$("f-days").oninput=updDue;
+$("dbtn").onclick=()=>{
+  if($("cal").style.display==="block"){closeCal();return}
+  const v=$("f-date").value,d=v?new Date(v+"T00:00:00"):new Date();
+  cal.y=d.getFullYear();cal.m=d.getMonth();drawCal();$("cal").style.display="block";
+};
+
+function syncBy(){const h=$("f-daily").checked?"none":"";$("by-wrap").style.display=h;$("nd-wrap").style.display=h}
+$("f-daily").onchange=syncBy;
+/* modal */
+function openM(id){
+  editId=id||null;
+  const t=id?items.find(x=>x.id===id):null;
+  $("mt").textContent=t?"עריכת מטלה":"מטלה חדשה";
+  $("f-subj").value=t?t.subj||"":"";
+  $("f-who").value=t?t.who:(flt.who||"אני");
+  $("f-date").value=t?t.date||"":ymd(new Date());updDate();
+  $("f-st").value=t?t.status:"new";
+  $("f-pr").value=t?t.pr:"m";
+  $("f-note").value=t?t.note||"":"";
+  $("del").style.display=t?"":"none";
+  $("f-daily").checked=!!(t&&t.daily);
+  $("f-by").value=t?t.by||"":"";
+  $("f-days").value=t&&t.days!=null?t.days:"";
+  syncBy();updDue();
+  $("ov").classList.add("on");
+}
+function closeM(){$("ov").classList.remove("on");if(typeof resetDel==="function")resetDel()}
+$("add").onclick=()=>openM();
+$("cancel").onclick=closeM;
+$("ov").onclick=e=>{if(e.target===$("ov"))closeM()};
+$("save").onclick=async()=>{
+  const subj=$("f-subj").value.trim();
+  if(!subj){$("f-subj").focus();return}
+  const t={id:editId||("t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
+    subj,who:$("f-who").value,date:$("f-date").value,status:$("f-st").value,pr:$("f-pr").value,note:$("f-note").value.trim(),daily:$("f-daily").checked,by:$("f-daily").checked?"":$("f-by").value.trim(),days:$("f-daily").checked?"":(curDue()?parseInt($("f-days").value,10):""),due:$("f-daily").checked?"":curDue()};
+  closeM();await put(t);
+};
+function resetDel(){}
+$("del").onclick=async()=>{
+  if(!editId)return;
+  const id=editId;closeM();await remove(id);
+};
+init();
+</script>
+</body>
+</html>

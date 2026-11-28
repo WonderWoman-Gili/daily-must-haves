@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>היומן שלי - שנה קדימה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1d2623;--mute:#6b7773;--line:#e1e5e2;--acc:#0f766e;--today:#fef3c7;--mc:#c2410c;--mcbg:#fff1e6;--pb:#fde2e4;--pt:#be123c;--fb:#dcfce7;--ft:#166534;--ob:#e9d5ff;--ot:#6b21a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1b2220;--ink:#e8eeec;--mute:#93a09b;--line:#2b3532;--acc:#5eead4;--today:#3b3516;--mc:#fb923c;--mcbg:#3a2415;--pb:#4a1d2a;--pt:#fda4af;--fb:#123524;--ft:#86efac;--ob:#3b2457;--ot:#d8b4fe}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1b2220;--ink:#e8eeec;--mute:#93a09b;--line:#2b3532;--acc:#5eead4;--today:#3b3516;--mc:#fb923c;--mcbg:#3a2415;--pb:#4a1d2a;--pt:#fda4af;--fb:#123524;--ft:#86efac;--ob:#3b2457;--ot:#d8b4fe}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Heebo,system-ui,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:8px 14px 40px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 6px}
+input,select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:6px}
+h2{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);margin:12px 0 6px;padding:6px 0;font-size:18px;color:var(--acc);border-bottom:2px solid var(--acc);z-index:1}
+.day{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.day.today{background:var(--today);border-color:var(--acc)}
+.dd{min-width:52px;text-align:center;line-height:1.1;padding-top:2px}
+.dd b{display:block;font-size:26px}
+.dd span{font-size:13px;color:var(--mute)}
+.dd i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--acc);margin-top:4px}
+.items{flex:1;min-width:0}
+.it{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0;padding-top:0}
+.it:last-child{padding-bottom:0}
+.tm{min-width:84px;font-size:14px;font-weight:500;color:var(--acc);white-space:nowrap}
+.t{font-weight:500;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.m{font-size:13px;color:var(--mute)}
+.it .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.multi{align-items:center}
+.day.mday{border:2px solid var(--mc);background:var(--mcbg)}
+.day.mday .dd span{color:var(--mc)}
+.day.mday .dd i{color:var(--mc)}
+.box{min-width:84px;text-align:center;line-height:1.2}
+.box b{display:block;font-size:22px;color:var(--mc);white-space:nowrap}
+.box span{font-size:12px;color:var(--mute)}
+.empty{color:var(--mute);padding:20px 0}
+#rf{display:block;width:100%;min-height:48px;margin:0 0 8px;padding:10px;border:0;border-radius:14px;background:var(--acc);color:var(--bg);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+#rf:active{opacity:.85}
+#rf.busy{animation:pl .8s ease-in-out infinite alternate}
+@keyframes pl{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#rf.busy{animation:none;opacity:.7}}
+#rf:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.nw{display:inline-block;background:var(--acc);color:var(--bg);border-radius:999px;padding:0 9px;font-size:12px;font-weight:700;margin-inline-start:8px}
+.day.many{border-inline-start:6px solid var(--acc)}
+.day.many .it{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.day.many .it:first-child{padding-top:8px}.day.many .it:last-child{padding-bottom:8px;margin-bottom:0}
+.day.many .tm{font-size:15px;font-weight:700}
+.dd em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;background:var(--acc);color:var(--bg);border-radius:999px;padding:1px 8px}
+details.cyc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.cyc summary{font-weight:700;font-size:18px;cursor:pointer;min-height:36px}
+.cb label{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+#ca{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:inherit;font-size:17px;font-weight:700}
+#cs{margin:12px 0 4px;padding:10px;border-radius:10px;background:var(--today);font-weight:500}
+.cy{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.7}
+.hr{display:flex;justify-content:space-between;align-items:center;padding:2px 0;border-bottom:1px solid var(--line)}
+.hr button{border:0;background:none;color:var(--mc);font-size:18px;min-width:44px;min-height:44px}
+#cx{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+#cx[hidden]{display:none}
+.cs-b{min-height:46px;margin:10px 8px 0 0;padding:8px 14px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--acc);font:inherit;font-weight:700}
+.late{color:var(--mc);font-weight:700}
+#st{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;line-height:1.7}
+.hr .d{flex:1}
+[hidden]{display:none!important}
+.cyc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700}
+.tabs .on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.dr{display:flex;gap:8px}.dr select{flex:1;margin-bottom:0}
+.big{font-size:18px;font-weight:700;color:var(--acc);line-height:1.4}
+.big.late{color:var(--mc)}
+.add{display:block;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:inherit;font-size:18px;font-weight:700}
+.cb{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px;background:var(--bg)}
+.it{cursor:pointer}
+.it>div:last-child{min-width:0;flex:1}
+.it.open .t{display:block;overflow:visible}
+.it.open .m{white-space:normal}
+.ctog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:0;text-align:start;cursor:pointer}
+.arr{font-size:20px;color:var(--acc);transition:transform .2s}
+.ctog[aria-expanded="true"] .arr{transform:rotate(180deg)}
+#cbody{margin-top:10px}
+.sel2{display:flex;gap:8px;margin-top:10px}
+.sel2 label{flex:1;font-size:13px;color:var(--mute)}
+.sel2 select{margin:2px 0 0}
+.ct{margin-top:6px;font-size:12px;font-weight:700;color:var(--mc);line-height:1.3}
+.ct.p{color:var(--ink)}.ct.f{color:var(--ft)}.ct.o{color:var(--ot)}.ct.l{color:var(--mc)}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh button{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:20px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cg .w{text-align:center;font-size:12px;color:var(--mute)}
+.cg .c{min-height:46px;border:1px solid var(--line);border-radius:8px;text-align:center;padding:4px 0;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+.c.p{background:var(--pb);color:var(--pt);font-weight:700;border-color:var(--pt)}
+.c.f{background:var(--fb);color:var(--ft);border-color:var(--ft)}
+.c.o{background:var(--ob);color:var(--ot);font-weight:700;border-color:var(--ot)}
+.c.l{border:2px solid var(--mc);color:var(--mc)}
+.c.t{outline:3px solid var(--acc);outline-offset:1px}
+.c i{display:block;font-style:normal;font-size:10px;line-height:1}
+.calh button:disabled{opacity:.35}
+#cdel{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--mc);border-radius:12px;background:var(--card);color:var(--mc);font:inherit}
+.hr.lt{background:var(--mcbg);border-radius:8px;padding:4px 6px}
+#cch{margin-top:10px;direction:ltr}
+#cch svg{width:100%;height:auto;display:block}
+#cch .m{direction:rtl;text-align:start}
+.hr.ok{border-inline-start:4px solid var(--ft);padding-inline-start:8px}
+.hr.er{border-inline-start:4px solid var(--ot);padding-inline-start:8px}
+.hr.lt{border-inline-start:4px solid var(--mc);padding-inline-start:8px}
+.hr .d{cursor:pointer}
+.okc{color:var(--ft);font-weight:700}
+.rng{display:inline-block;background:var(--ob);color:var(--ot);border-radius:8px;padding:2px 8px;font-weight:700}
+.c.s{border:3px solid var(--pt)}
+.c.sel{box-shadow:0 0 0 3px var(--acc);position:relative;z-index:1}
+.cyhead{display:flex;gap:8px;align-items:center}
+.cyhead .ctog{flex:1 1 55%;width:auto;min-width:0;font-size:15px}
+.cyhead input{flex:1 1 45%;min-width:0;margin:0;padding:9px 10px;font-size:15px}
+#ctoday{margin:0 0 8px;font-weight:700}
+#cinfo{margin-top:10px;line-height:1.8;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>היומן שלי</h1>
+<button id="rf" type="button">🔄 סנכרני עכשיו</button>
+<p class="sub" id="sub"></p>
+<section class="cyc" id="cyc">
+<div class="cyhead"><button id="ctog" class="ctog" type="button" aria-expanded="false"><span id="csum">🌸 מחזור</span><span class="arr">▾</span></button><input id="q" type="search" placeholder="🔍 חיפוש (גם מהעבר)" aria-label="חיפוש"></div>
+<div id="cbody" hidden>
+<div class="tabs"><button type="button" data-t="cur" class="on">🌸 מחזור</button><button type="button" data-t="cal">📅 לוח</button><button type="button" data-t="his">🗂 היסטוריה</button></div>
+<div id="cf" class="cb" hidden>
+<b id="cft">הוספת מחזור</b>
+<label>תחילת המחזור (יום / חודש / שנה)</label>
+<div class="dr"><select id="cdd" aria-label="יום"></select><select id="cmm" aria-label="חודש"></select><select id="cyy" aria-label="שנה"></select></div>
+<label for="pl">משך הווסת (ימים)</label><select id="pl"></select>
+<label for="cl2">אורך המחזור (ימים)</label><select id="cl2"></select>
+<div id="ce" class="late"></div>
+<button id="ca" type="button">💾 שמירה</button>
+<button id="cx" type="button">ביטול</button>
+<button id="cdel" type="button" hidden>🗑 מחיקת המחזור</button>
+</div>
+<div id="pcur"><div id="cs"></div>
+<div class="sel2"><label>משך הווסת הנוכחית<select id="pl2"></select></label><label>אורך מחזור<select id="cl3"></select></label></div>
+<div id="cr"></div><button class="add" id="cadd" type="button">➕ הוספה</button></div>
+<div id="pcal" hidden>
+<div class="calh"><button type="button" id="cprev" aria-label="חודש קודם">▶</button><b id="cmt"></b><button type="button" id="cnext" aria-label="חודש הבא">◀</button></div>
+<div id="ctoday"></div>
+<div class="cg" id="cgrid"></div>
+<div id="cinfo"></div>
+<div class="m" style="margin-top:8px">🩸 וסת · 🌱 פוריות · 🥚 ביוץ משוער</div>
+<div id="cdet" style="margin-top:6px"></div>
+</div>
+<div id="phis" hidden><div id="st"></div><div id="cch"></div><div id="ch"></div><button class="add" id="cadd2" type="button">➕ הוספה</button>
+<button class="add" id="cexp" type="button">⬇ ייצוא היסטוריה (CSV)</button><div id="cexm" class="m" style="margin-top:6px"></div></div>
+<p class="m">הנתונים נשמרים במכשיר הזה בלבד. החישוב הוא הערכה (ביוץ כ-14 ימים לפני הווסת הבאה) ואינו אמצעי מניעה או ייעוץ רפואי.</p>
+</div>
+</section>
+
+<div id="list"></div>
+</main>
+<script>
+// [date, start, end, title, location, lastDate]
+var E=[];
+(function(){
+  var d=new Date();
+  function p2(n){return(n<10?"0":"")+n}
+  function iso(n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())}
+  // [date, start, end, title, location, lastDate]  (sample events - replace with your own)
+  E.push([iso(1),"09:00","10:00","אירוע לדוגמה"]);
+  E.push([iso(3),"16:00","17:00","פגישה לדוגמה","מקום לדוגמה"]);
+  E.push([iso(7),"","","יום ללא שעה"]);
+  E.push([iso(10),"08:00","","אירוע של כמה ימים","",iso(12)]);
+})();
+var PREV=null,NEWK={},LAST={a:0,r:0},OPEN={};
+function ek(e){return e[0]+"|"+e[1]+"|"+e[3]}
+function sortE(){E.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:(a[1]<b[1]?-1:a[1]>b[1]?1:0)})}sortE();
+var now=new Date(),pad=function(n){return(n<10?"0":"")+n};
+var todayStr=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+var L=document.getElementById("list"),Q=document.getElementById("q");
+var SUB=document.getElementById("sub"),NOTE="";function setSub(){SUB.textContent=E.filter(function(e){return e[0]>=todayStr||(e[5]&&e[5]>=todayStr)}).length+" אירועים"+(NOTE?" · "+NOTE:"")+" · v38"}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dt(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function render(){
+  setSub();
+  var f=Q.value.trim(),h="",cur="",n=0,days={},order=[];
+  E.forEach(function(e){
+    if(f&&(e[3]+" "+(e[4]||"")).indexOf(f)<0)return;
+    if(e[0]<todayStr&&!(e[5]&&e[5]>=todayStr))return;
+    n++;
+    var a=dt(e[0]),cnt=e[5]?Math.round((dt(e[5])-a)/864e5)+1:1,kd=e[0]<todayStr?todayStr:e[0];
+    if(!days[kd]){days[kd]=[];order.push(kd)}
+    days[kd].push({e:e,a:a,c:cnt});
+  });
+  if(!f&&C&&C.cycles&&C.cycles.length){
+    var st0=sorted(),ls=dt(st0[st0.length-1].d),tdy=new Date(now.getFullYear(),now.getMonth(),now.getDate()),from=tdy,endD=new Date(now.getFullYear(),now.getMonth()+2,0);
+    for(var dd=from;dd<=endD;dd=add(dd,1)){var kk=iso(dd),ii=cycInfo(kk);if(ii&&ii.t==="p"&&!days[kk]){days[kk]=[];order.push(kk)}}
+  }
+  order.sort();
+  var tom=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  var tomStr=tom.getFullYear()+"-"+pad(tom.getMonth()+1)+"-"+pad(tom.getDate());
+  order.forEach(function(k){
+    var d=dt(k),mo=d.toLocaleDateString("he-IL",{month:"long",year:"numeric"});
+    if(mo!==cur){cur=mo;h+="<h2>"+mo+"</h2>"}
+    var tag=k===todayStr?"היום":k===tomStr?"מחר":"";
+    var mday=days[k].some(function(o){return o.c>1}),many=days[k].length>1,pi=cycInfo(k),per=!!(pi&&pi.t==="p");
+    h+='<div class="day'+(k===todayStr?" today":"")+(mday?" mday":"")+(many?" many":"")+(per?" per":"")+'"><div class="dd"><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString("he-IL",{weekday:"long"})+'</span>'+(tag?"<i>"+tag+"</i>":"")+(many?"<em>"+days[k].length+" אירועים</em>":"")+ct(k)+'</div><div class="items">'+(days[k].length?"":'<div class="m">אין אירועים</div>');
+    days[k].forEach(function(o){
+      var e=o.e;
+      if(o.c>1){
+        var nums=[];for(var q=0;q<o.c;q++)nums.push(new Date(o.a.getFullYear(),o.a.getMonth(),o.a.getDate()+q).getDate());
+        var rng=o.c<=7?nums.join("-"):nums[0]+"-"+nums[o.c-1];
+        h+='<div class="it multi'+(OPEN[ek(e)]?" open":"")+'" data-k="'+encodeURIComponent(ek(e))+'"><div class="box"><b>'+rng+'</b><span>'+o.c+' ימים</span></div><div><div class="t">'+esc(e[3])+'</div>'+(e[4]?'<div class="m">'+esc(e[4])+'</div>':"")+'</div></div>';
+        return;
+      }
+      var time=e[1]?(e[2]?e[1]+"-"+e[2]:e[1]):"כל היום";
+      h+='<div class="it'+(OPEN[ek(e)]?" open":"")+'" data-k="'+encodeURIComponent(ek(e))+'"><div class="tm">'+time+'</div><div><div class="t">'+esc(e[3])+(NEWK[ek(e)]?'<span class="nw">חדש</span>':"")+'</div>'+(e[4]?'<div class="m">'+esc(e[4])+'</div>':"")+'</div></div>';
+    });
+    h+="</div></div>";
+  });
+  var past=pastHtml(f);
+  L.innerHTML=(n?h:(past?"":'<div class="empty">לא נמצאו אירועים</div>'))+past;
+}
+Q.addEventListener("input",render);
+L.addEventListener("click",function(ev){
+  var it=ev.target&&ev.target.closest?ev.target.closest(".it"):null;if(!it)return;
+  var k=decodeURIComponent(it.getAttribute("data-k"));OPEN[k]=!OPEN[k];it.classList.toggle("open");
+});
+NOTE="תצוגה שמורה";render();
+
+// ---- search in past events ----
+var MCP=null,PAST=[],PASTQ="",PASTBUSY=false,pst=null;
+function getEvents(res){
+  var p=res&&res.payload;
+  if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){p=null}}
+  if(!p||!p.events){var tx=res&&res.content&&res.content[0]&&res.content[0].text;if(tx){try{p=JSON.parse(tx)}catch(e){}}}
+  if((!p||!p.events)&&res&&res.structuredContent)p=res.structuredContent;
+  return p&&p.events?p.events:null;
+}
+function mapEv(arr){
+  var out=[];
+  (arr||[]).forEach(function(x){
+    if(x.status==="cancelled")return;
+    var s=x.start||{},e=x.end||{},d,st="",en="",last="";
+    if(s.date){d=s.date.slice(0,10);var ed=dt((e.date||s.date).slice(0,10));ed.setDate(ed.getDate()-1);var l=iso(ed);if(l>d)last=l}
+    else if(s.dateTime){d=s.dateTime.slice(0,10);st=s.dateTime.slice(11,16);if(e.dateTime){en=e.dateTime.slice(11,16);if(e.dateTime.slice(0,10)>d){last=e.dateTime.slice(0,10);en=""}}}
+    else return;
+    out.push([d,st,en,x.summary||"(ללא כותרת)",(x.location||"").replace(/\n/g," - "),last]);
+  });
+  return out;
+}
+function pastHtml(f){
+  if(!f||f.length<2)return "";
+  var hd="<h2>📜 מהעבר</h2>";
+  if(PASTBUSY)return hd+'<div class="empty">מחפש בעבר...</div>';
+  if(PASTQ!==f)return "";
+  if(!PAST.length)return hd+'<div class="empty">לא נמצאו אירועים בעבר</div>';
+  var h=hd,cur=null;
+  PAST.forEach(function(e){
+    if(e[0]!==cur){
+      if(cur!==null)h+="</div></div>";
+      cur=e[0];var d=dt(e[0]);
+      h+='<div class="day"><div class="dd"><b>'+d.getDate()+'</b><span style="display:block">'+d.toLocaleDateString("he-IL",{weekday:"short"})+'</span><span style="display:block">'+d.toLocaleDateString("he-IL",{month:"numeric",year:"2-digit"})+'</span></div><div class="items">';
+    }
+    var time=e[1]?(e[2]?e[1]+"-"+e[2]:e[1]):"כל היום";
+    if(e[5]){var d2=dt(e[5]);time="עד "+d2.getDate()+"."+(d2.getMonth()+1)}
+    h+='<div class="it"><div class="tm">'+time+'</div><div><div class="t">'+esc(e[3])+'</div>'+(e[4]?'<div class="m">'+esc(e[4])+"</div>":"")+"</div></div>";
+  });
+  return h+"</div></div>";
+}
+function pastSearch(){
+  var q=Q.value.trim();
+  if(q.length<2||q===PASTQ)return;
+  if(!MCP){
+    PAST=E.filter(function(e){return e[0]<todayStr&&(e[3]+" "+(e[4]||"")).indexOf(q)>=0}).sort(function(a,b){return a[0]<b[0]?1:-1});
+    PASTQ=q;render();return;
+  }
+  PASTBUSY=true;render();
+  var t0=new Date(now.getFullYear()-2,now.getMonth(),now.getDate());
+  MCP.callTool("Google Calendar","list_events",{fullText:q,startTime:iso(t0)+"T00:00:00",endTime:todayStr+"T00:00:00",timeZone:"Asia/Jerusalem",orderBy:"startTimeDesc",pageSize:50},{}).then(function(res){
+    if(Q.value.trim()!==q)return;
+    var a=getEvents(res);PAST=a?mapEv(a):[];PASTQ=q;PASTBUSY=false;render();
+  },function(){
+    if(Q.value.trim()!==q)return;
+    PAST=[];PASTQ=q;PASTBUSY=false;render();
+  });
+}
+Q.addEventListener("input",function(){clearTimeout(pst);pst=setTimeout(pastSearch,500)});
+
+// ---- cycle tracker (stored only in this device's browser) ----
+var C={cycles:[],plen:5,clen:28},EDIT=null;
+try{var raw=localStorage.getItem("cyc1");if(raw){var o0=JSON.parse(raw);if(o0&&o0.cycles)C=o0}}catch(e){}
+C.cycles=C.cycles.map(function(x){return typeof x==="string"?{d:x,p:C.plen||5}:x});
+function saveC(){try{localStorage.setItem("cyc1",JSON.stringify(C))}catch(e){}}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function diff(a,b){return Math.round((a-b)/864e5)}
+function fmt(d){return d.toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric",year:"numeric"})}
+function fmtY(d){return d.toLocaleDateString("he-IL",{day:"numeric",month:"numeric",year:"numeric"})}
+function opts(id,a,b,v,suf){var el=document.getElementById(id),h="";for(var i=a;i<=b;i++)h+='<option value="'+i+'"'+(i===v?" selected":"")+">"+i+(suf||"")+"</option>";el.innerHTML=h}
+function sorted(){return C.cycles.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0})}
+function $(id){return document.getElementById(id)}
+function ivs(st){var iv=[];for(var i=1;i<st.length;i++)iv.push(diff(dt(st[i].d),dt(st[i-1].d)));return iv}
+function baseLen(st){var iv=ivs(st);return iv.length>=3?Math.round(iv.reduce(function(a,b){return a+b},0)/iv.length):C.clen}
+function f2(d){return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
+function chartSvg(st){
+  var iv=ivs(st),base=baseLen(st),m=Math.min(iv.length,12);if(!m)return "";
+  var vals=iv.slice(-m),sx=st.slice(st.length-1-m,st.length-1),labs=sx.map(function(x){var d=dt(x.d);return (d.getMonth()+1)+"/"+String(d.getFullYear()).slice(2)});
+  var W=320,H=170,l=6,r=6,t=22,b=26,lo=Math.max(0,Math.min(base,Math.min.apply(null,vals))-4),hi=Math.max(base,Math.max.apply(null,vals))+4;
+  var y=function(v){return t+(H-t-b)*(1-(v-lo)/(hi-lo))},bw=(W-l-r)/m,h="";
+  h+='<rect x="'+l+'" y="'+y(base+2)+'" width="'+(W-l-r)+'" height="'+(y(base-2)-y(base+2))+'" fill="var(--fb)" opacity=".7"/>';
+  vals.forEach(function(v,i){
+    var late=v-base>2,x=l+i*bw+bw*.15,w=bw*.7,yy=y(v);
+    h+='<g data-d="'+sx[i].d+'" style="cursor:pointer"><rect x="'+(l+i*bw)+'" y="0" width="'+bw+'" height="'+H+'" fill="transparent"/>';
+    h+='<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+(H-b-yy)+'" rx="3" fill="'+(late?"var(--mc)":"var(--ft)")+'"/>';
+    h+='<text x="'+(x+w/2)+'" y="'+(yy-4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(late?"var(--mc)":"var(--ink)")+'">'+v+"</text>";
+    h+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--mute)">'+labs[i]+"</text></g>";
+  });
+  h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(base)+'" y2="'+y(base)+'" stroke="var(--mute)" stroke-dasharray="4 3"/>';
+  return '<b style="direction:rtl;display:block">📈 אורך כל מחזור (ימים)</b><svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="גרף אורך מחזורים">'+h+'</svg><div class="m">הקו המקווקו הוא הממוצע ('+base+' ימים), והרצועה הירוקה היא הטווח התקין (פלוס מינוס יומיים). עמודה ירוקה = בקצב תקין, כתומה = איחור. לחצי על עמודה כדי לראות את התאריכים בלוח.</div>';
+}
+function exportRows(){
+  var st=sorted(),n=st.length,base=baseLen(st),rows=["תחילת מחזור,סיום וסת,משך וסת (ימים),אורך מחזור (ימים),סטייה מהממוצע (ימים),איחור"];
+  st.forEach(function(x,i){
+    var a=dt(x.d),ln=i<n-1?diff(dt(st[i+1].d),a):"",dv=ln===""?"":ln-base;
+    rows.push([f2(a),f2(add(a,x.p-1)),x.p,ln,dv,ln===""?"מחזור נוכחי":dv>2?"כן":"לא"].join(","));
+  });
+  return rows.join("\r\n");
+}
+function rc0(){
+  var cs=$("cs"),cr=$("cr"),ch=$("ch"),sx=$("st");
+  $("cl3").value=C.clen;$("cl2").value=C.clen;
+  var st=sorted(),n=st.length,iv=[];
+  for(var i=1;i<n;i++)iv.push(diff(dt(st[i].d),dt(st[i-1].d)));
+  ch.innerHTML=n>1?st.slice(0,n-1).reverse().map(function(x,r){
+    var idx=n-2-r,ln=diff(dt(st[idx+1].d),dt(x.d)),ov=ln-baseLen(st),lt=ov>2;
+    return '<div class="hr'+(lt?" lt":ov<-2?" er":" ok")+'"><span class="d" data-g="'+x.d+'"><b class="rng">'+fmtY(dt(x.d))+" - "+fmtY(add(dt(x.d),x.p-1))+"</b> · וסת "+x.p+" ימים · מחזור של "+ln+" ימים"+(lt?" · ⚠ איחור של "+ov+" ימים":ov<-2?" · מוקדם ב-"+(-ov)+" ימים":"")+'</span></div>'}).join(""):'<div class="m">אין עדיין מחזורים קודמים. את המחזור הנוכחי אפשר לערוך בטאב "מחזור".</div>';
+  $("cch").innerHTML=chartSvg(st);
+  if(iv.length){
+    var sum=iv.reduce(function(a,b){return a+b},0),ap=Math.round(st.reduce(function(a,x){return a+x.p},0)/n*10)/10;
+    sx.innerHTML="📊 <b>סטטיסטיקה</b><br>"+n+" מחזורים תועדו · אורך ממוצע "+(Math.round(sum/iv.length*10)/10)+" ימים<br>הקצר "+Math.min.apply(null,iv)+" · הארוך "+Math.max.apply(null,iv)+" · משך וסת ממוצע "+ap+" ימים";
+  }else sx.innerHTML=n?"📊 הוסיפי עוד מחזורים (גם מהשנה האחרונה) כדי לקבל סטטיסטיקה.":"";
+  if(!n){cs.innerHTML='<div class="big">אין עדיין נתונים</div><div class="m">לחצי "הוספה" ורשמי את תחילת המחזור האחרון. אפשר להוסיף גם מחזורים מהשנה האחרונה.</div>';cr.innerHTML="";$("csum").textContent="🌸 מחזור · הוסיפי נתונים";return}
+  var len=C.clen,src="לפי אורך המחזור שבחרת";
+  if(iv.length>=2){var rv=iv.slice(-4);len=Math.round(rv.reduce(function(a,b){return a+b},0)/rv.length);src="ממוצע "+rv.length+" מחזורים אחרונים"}
+  var last=dt(st[n-1].d),pl0=st[n-1].p,td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var day=diff(td,last)+1,nxt=add(last,len),dn=diff(nxt,td),late=dn<0;
+  var ov0=add(last,len-14),ovd=diff(ov0,td),inF=!late&&td>=add(ov0,-5)&&td<=add(ov0,1);
+  $("csum").textContent=late?"⚠ באיחור "+(-dn)+" ימים":dn===0?"🩸 הווסת צפויה היום":(day<=pl0?"🩸 יום "+day+" · ":"🌸 ")+"המחזור הבא עוד "+dn+" ימים";
+  var h="";
+  if(late)h+='<div class="big late">באיחור '+(-dn)+' ימים</div><div>הווסת הייתה צפויה ב-'+fmt(nxt)+"</div>";
+  else if(dn===0)h+='<div class="big">הווסת צפויה היום</div>';
+  else h+='<div class="big">עוד '+dn+' ימים</div><div>למחזור הבא · '+fmt(nxt)+"</div>";
+  if(day<=pl0)h+='<div style="margin-top:8px">🩸 יום '+day+" של הווסת</div>";
+  if(!late||-dn<=2)h+='<div class="okc" style="margin-top:6px">✓ בקצב תקין</div>';
+  h+='<div class="m">אורך מחזור '+len+" ימים, "+src+'</div><button class="cs-b" type="button" data-act="edit">✏️ עריכת המחזור האחרון</button>';
+  if(dn<=0)h+='<button class="cs-b" type="button" data-act="today">🩸 הווסת התחילה היום</button>';
+  cs.innerHTML=h;$("pl2").value=pl0;
+  var rows="",kmax=late?0:1;
+  for(var k=0;k<=kmax;k++){
+    var s=add(last,len*k),pe=add(s,pl0-1),ov=add(s,len-14);
+    rows+='<div class="cy"><b>'+(k===0?"המחזור הנוכחי":k===1?"המחזור הבא":"המחזור שאחריו")+'</b><br>🩸 וסת ('+pl0+' ימים)<br>&nbsp;&nbsp;התחלה: '+fmt(s)+"<br>&nbsp;&nbsp;סיום: "+fmt(pe)+"</div>";
+  }
+  cr.innerHTML=rows;
+}
+function cycInfo(k){
+  if(!C||!C.cycles||!C.cycles.length)return null;
+  var st=sorted(),n=st.length,D=dt(k),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),i,s=null,len,p,iv=[];
+  for(i=1;i<n;i++)iv.push(diff(dt(st[i].d),dt(st[i-1].d)));
+  var pl=C.clen;if(iv.length>=2){var rv=iv.slice(-4);pl=Math.round(rv.reduce(function(a,b){return a+b},0)/rv.length)}
+  if(D<dt(st[0].d)||D>new Date(now.getFullYear(),now.getMonth()+2,0))return null;
+  for(i=n-1;i>=0;i--)if(dt(st[i].d)<=D){s=dt(st[i].d);p=st[i].p;break}
+  if(i<n-1)len=diff(dt(st[i+1].d),s);
+  else{
+    len=pl;var nx=add(s,len);
+    if(D>=nx){
+      if(nx<=td)return null;
+      var k2=Math.floor(diff(D,s)/len);if(k2>12)return null;
+      s=add(s,len*k2);p=st[n-1].p;
+    }
+  }
+  var day=diff(D,s)+1,ov=len-13;
+  return {t:day<=p?"p":day===ov?"o":(day>=ov-5&&day<=ov+1)?"f":"n",day:day};
+}
+function cycTag(k){var i=cycInfo(k);if(!i)return "";if(i.t==="l")return "⚠ איחור";return({p:"🩸 ",o:"🥚 ",f:"🌱 ",n:""})[i.t]+"יום "+i.day}
+function ct(k){var i=cycInfo(k);return i&&i.t==="p"?'<div class="ct p">'+cycTag(k)+"</div>":""}
+var CM=null,SELC=null,GOTAB=null;
+function calMin(){var st=sorted(),d=st.length?dt(st[0].d):now;return d.getFullYear()*12+d.getMonth()}
+function evDates(){var o={};E.forEach(function(e){var a=dt(e[0]),c=e[5]?diff(dt(e[5]),a)+1:1;for(var i=0;i<c;i++){var k=iso(add(a,i));o[k]=(o[k]||0)+1}});return o}
+function calInfo(){
+  var ti=cycInfo(todayStr),tt=ti?(ti.t==="p"?"🩸 וסת · יום "+ti.day:ti.t==="o"?"🥚 ביוץ משוער":ti.t==="f"?"🌱 ימי פוריות":""):"";
+  document.getElementById("ctoday").textContent="היום: "+(tt||"אין סימון מחזור");
+  var dim=new Date(CM.y,CM.m+1,0).getDate(),P=[],F=[],O=[],cp=null,cf=null,i,k,t;
+  for(var d=1;d<=dim;d++){
+    k=CM.y+"-"+pad(CM.m+1)+"-"+pad(d);i=cycInfo(k);t=i?i.t:"";
+    if(t==="p"){if(cp&&cp.e===d-1)cp.e=d;else{cp={s:d,e:d};P.push(cp)}}
+    if(t==="f"||t==="o"){if(cf&&cf.e===d-1)cf.e=d;else{cf={s:d,e:d};F.push(cf)}}
+    if(t==="o")O.push(d);
+  }
+  var mo="."+(CM.m+1),rg=function(r){return r.s===r.e?r.s+mo:r.s+mo+" - "+r.e+mo},h="";
+  if(P.length)h+="🩸 וסת: "+P.map(rg).join(", ")+"<br>";
+  if(F.length)h+="🌱 ימי פוריות: "+F.map(rg).join(", ")+"<br>";
+  if(O.length)h+="🥚 ביוץ משוער: "+O.map(function(d){return d+mo}).join(", ");
+  document.getElementById("cinfo").innerHTML=h||"אין ימי מחזור מסומנים בחודש הזה";
+}
+function drawCal(){
+  var g=document.getElementById("cgrid");if(!g)return;
+  if(!CM){var t0=new Date();CM={y:t0.getFullYear(),m:t0.getMonth()}}
+  document.getElementById("cmt").textContent=new Date(CM.y,CM.m,1).toLocaleDateString("he-IL",{month:"long",year:"numeric"});
+  var off=new Date(CM.y,CM.m,1).getDay(),dim=new Date(CM.y,CM.m+1,0).getDate(),ev=evDates(),h="";
+  "אבגדהוש".split("").forEach(function(w){h+='<div class="w">'+w+"</div>"});
+  for(var i=0;i<off;i++)h+="<div></div>";
+  var sts={},selA=!!SELC,selE="";C.cycles.forEach(function(x){sts[x.d]=1});
+  if(SELC){var en=C.cycles.filter(function(x){return x.d===SELC})[0];selE=iso(add(dt(SELC),(en?en.p:C.plen)-1))}
+  for(var d=1;d<=dim;d++){
+    var k=CM.y+"-"+pad(CM.m+1)+"-"+pad(d),inf=cycInfo(k),insel=selA&&k>=SELC&&k<=selE;
+    h+='<button type="button" class="c'+(inf?" "+inf.t:"")+(k===todayStr?" t":"")+(sts[k]?" s":"")+(insel?" sel":"")+'" data-k="'+k+'">'+d+"</button>";
+  }
+  g.innerHTML=h;
+  calInfo();
+  var ci=CM.y*12+CM.m;
+  document.getElementById("cnext").style.visibility=ci>=now.getFullYear()*12+now.getMonth()+1?"hidden":"visible";
+  document.getElementById("cprev").style.visibility=ci<=calMin()?"hidden":"visible";
+}
+function navCal(n){
+  if(!CM){var t0=new Date();CM={y:t0.getFullYear(),m:t0.getMonth()}}
+  CM.m+=n;if(CM.m<0){CM.m=11;CM.y--}if(CM.m>11){CM.m=0;CM.y++}
+  if(CM.y*12+CM.m>now.getFullYear()*12+now.getMonth()+1){CM.m-=1;if(CM.m<0){CM.m=11;CM.y--}}
+  if(CM.y*12+CM.m<calMin()){CM.m+=1;if(CM.m>11){CM.m=0;CM.y++}}
+  SELC=null;drawCal();document.getElementById("cdet").innerHTML="";
+}
+function goCal(d){
+  var t=dt(d);CM={y:t.getFullYear(),m:t.getMonth()};SELC=d;
+  if(GOTAB)GOTAB("cal");
+  drawCal();
+  document.getElementById("cdet").innerHTML=cycSummary(d);
+  try{document.getElementById("pcal").scrollIntoView({block:"start"})}catch(e){}
+}
+function cycSummary(d){
+  var st=sorted(),n=st.length,i=-1;st.forEach(function(x,j){if(x.d===d)i=j});if(i<0)return "";
+  var x=st[i],a=dt(d),h="<b>מחזור שהתחיל ב-"+fmtY(a)+"</b><br>וסת: "+fmtY(a)+" - "+fmtY(add(a,x.p-1))+" ("+x.p+" ימים)";
+  if(i<n-1){var ln=diff(dt(st[i+1].d),a),ov=ln-baseLen(st);h+="<br>אורך המחזור: "+ln+" ימים · "+(ov>2?"⚠ איחור של "+ov+" ימים":ov<-2?"מוקדם ב-"+(-ov)+" ימים":'<span class="okc">✓ בקצב תקין</span>')}
+  return h;
+}
+function calPick(k){
+  var i=cycInfo(k),t="";
+  if(i)t=i.t==="p"?"🩸 וסת · יום "+i.day:i.t==="o"?"🥚 ביוץ משוער":i.t==="f"?"🌱 ימי פוריות":"";
+  document.getElementById("cdet").innerHTML="<b>"+fmt(dt(k))+"</b>"+(t?" · "+t:"");
+}
+function rc(){rc0();try{render()}catch(e){}try{drawCal()}catch(e){}}
+(function(){
+  var ty=new Date().getFullYear();
+  opts("cdd",1,31,1);opts("cmm",1,12,1);
+  (function(){var h="";for(var y=ty;y>=ty-3;y--)h+='<option value="'+y+'">'+y+"</option>";$("cyy").innerHTML=h})();
+  opts("pl",1,10,C.plen," ימים");opts("cl2",21,45,C.clen," ימים");opts("pl2",1,10,C.plen," ימים");opts("cl3",21,45,C.clen," ימים");
+  function setDate(d){$("cdd").value=d.getDate();$("cmm").value=d.getMonth()+1;$("cyy").value=d.getFullYear()}
+  function setTab(t){
+    $("pcur").hidden=t!=="cur";$("phis").hidden=t!=="his";$("pcal").hidden=t!=="cal";if(t==="cal")drawCal();
+    var b=document.querySelectorAll(".tabs button");
+    for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute("data-t")===t?"on":"";
+  }
+  GOTAB=setTab;
+  function openForm(d){
+    var e=d?C.cycles.filter(function(x){return x.d===d})[0]:null;
+    EDIT=e?e.d:null;
+    $("cft").textContent=e?"עריכת מחזור":"הוספת מחזור";
+    setDate(e?dt(e.d):new Date());$("pl").value=e?e.p:C.plen;$("ce").textContent="";
+    $("cdel").hidden=!e;$("cf").hidden=false;
+    try{$("cf").scrollIntoView({block:"center"})}catch(x){}
+  }
+  function closeForm(){EDIT=null;$("cf").hidden=true;$("pl").value=C.plen}
+  $("cadd").onclick=function(){openForm(null)};
+  $("cadd2").onclick=function(){openForm(null)};
+  $("cx").onclick=closeForm;
+  $("cch").onclick=function(ev){var g=ev.target&&ev.target.closest?ev.target.closest("[data-d]"):null;if(g)goCal(g.getAttribute("data-d"))};
+  $("cexp").onclick=async function(){
+    var m=$("cexm"),d=null;m.textContent="";
+    if(!C.cycles.length){m.textContent="אין עדיין נתונים לייצוא";return}
+    try{if(typeof claude!=="undefined")d=await claude.use("downloads")}catch(e){}
+    if(!d){m.textContent="הייצוא לא זמין בתצוגה הזו";return}
+    try{await d.save({filename:"cycle-history.csv",data:"\ufeff"+exportRows()});m.textContent="✓ הקובץ נשלח לשמירה"}
+    catch(er){m.textContent=er&&er.code==="declined"?"הייצוא בוטל":"הייצוא נכשל"}
+  };
+  $("cdel").onclick=function(){var d=EDIT;if(!d)return;C.cycles=C.cycles.filter(function(x){return x.d!==d});saveC();closeForm();rc()};
+  $("pl2").onchange=function(){var v=+this.value,st=sorted();if(st.length){var e=C.cycles.filter(function(x){return x.d===st[st.length-1].d})[0];if(e)e.p=v}C.plen=v;saveC();rc()};
+  $("cl3").onchange=function(){C.clen=+this.value;saveC();rc()};
+  $("cprev").onclick=function(){navCal(-1)};$("cnext").onclick=function(){navCal(1)};
+  $("cgrid").onclick=function(ev){var b=ev.target&&ev.target.closest?ev.target.closest("button"):null;if(b)calPick(b.getAttribute("data-k"))};
+  $("pl").onchange=function(){if(!EDIT){C.plen=+this.value;saveC();rc()}};
+  $("cl2").onchange=function(){C.clen=+this.value;saveC();rc()};
+  $("ca").onclick=function(){
+    var y=+$("cyy").value,m=+$("cmm").value,d=+$("cdd").value,dd=new Date(y,m-1,d);
+    if(dd.getMonth()!==m-1){$("ce").textContent="תאריך לא תקין";return}
+    var tdy=new Date();tdy=new Date(tdy.getFullYear(),tdy.getMonth(),tdy.getDate());
+    if(dd>tdy){$("ce").textContent="אי אפשר לרשום תאריך עתידי";return}
+    var k=iso(dd),p=+$("pl").value;
+    C.cycles=C.cycles.filter(function(x){return x.d!==EDIT&&x.d!==k});
+    C.cycles.push({d:k,p:p});
+    saveC();closeForm();rc();
+  };
+  document.querySelector(".tabs").onclick=function(ev){var t=ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-t");if(t)setTab(t)};
+  $("ch").onclick=function(ev){
+    var t=ev.target;if(!t||!t.getAttribute)return;
+    var e=t.getAttribute("data-e"),d=t.getAttribute("data-d");
+    if(e)openForm(e);
+    else if(!d&&t.closest&&t.closest("[data-g]"))goCal(t.closest("[data-g]").getAttribute("data-g"));
+    else if(d){C.cycles=C.cycles.filter(function(x){return x.d!==d});if(EDIT===d)closeForm();saveC();rc()}
+  };
+  $("cs").onclick=function(ev){
+    var a=ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-act");
+    if(a==="edit"){var st=sorted();if(st.length)openForm(st[st.length-1].d)}
+    else if(a==="today"){var d=iso(new Date());C.cycles=C.cycles.filter(function(x){return x.d!==d});C.cycles.push({d:d,p:C.plen});saveC();rc()}
+  };
+  $("ctog").onclick=function(){var b=$("cbody");b.hidden=!b.hidden;this.setAttribute("aria-expanded",b.hidden?"false":"true")};
+  rc();
+})();
+
+(async function(){
+  var mcp=null,busy=false,resolved=false,pending=false;
+  var rf=document.getElementById("rf"),IDLE=rf.textContent;
+  var now=new Date(),end=new Date(now.getFullYear()+1,now.getMonth(),now.getDate());
+  var ds=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+  var INPUT={startTime:ds(now)+"T00:00:00",endTime:ds(end)+"T00:00:00",timeZone:"Asia/Jerusalem",orderBy:"startTime",pageSize:250};
+  function fail(er){
+    var c=er&&er.code;
+    NOTE=(c==="needs_reauth"||c==="server_not_connected")?"צריך לחבר את Google Calendar בהגדרות, מחברים":(c==="not_in_manifest"||c==="consent_required")?"לא אושרה גישה ליומן":"הסנכרון נכשל ("+c+"), מוצגת הגרסה האחרונה";
+    render();
+  }
+  function apply(res){
+    var p=res&&res.payload;
+    if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){p=null}}
+    if(!p||!p.events){
+      var tx=res&&res.content&&res.content[0]&&res.content[0].text;
+      if(tx){try{p=JSON.parse(tx)}catch(e){}}
+    }
+    if((!p||!p.events)&&res&&res.structuredContent)p=res.structuredContent;
+    if(!p||!p.events){NOTE="תשובה לא צפויה מהיומן ("+Object.keys(res||{}).join(",")+")";render();return false}
+    var out=[];
+    p.events.forEach(function(x){
+      if(x.status==="cancelled")return;
+      var s=x.start||{},e=x.end||{},d,st="",en="",last="";
+      if(s.date){
+        d=s.date.slice(0,10);var ed=dt((e.date||s.date).slice(0,10));ed.setDate(ed.getDate()-1);
+        var l=ds(ed);if(l>d)last=l;
+      }else if(s.dateTime){
+        d=s.dateTime.slice(0,10);st=s.dateTime.slice(11,16);
+        if(e.dateTime){en=e.dateTime.slice(11,16);if(e.dateTime.slice(0,10)>d){last=e.dateTime.slice(0,10);en=""}}
+      }else return;
+      out.push([d,st,en,x.summary||"(ללא כותרת)",(x.location||"").replace(/\n/g," - "),last]);
+    });
+    var cur=new Set(out.map(ek));
+    if(PREV){
+      var added=out.filter(function(e){return !PREV.has(ek(e))}),removed=0;
+      PREV.forEach(function(k){if(!cur.has(k))removed++});
+      if(added.length||removed){NEWK={};added.forEach(function(e){NEWK[ek(e)]=1});LAST.a+=added.length;LAST.r+=removed}
+    }
+    PREV=cur;
+    E=out;sortE();
+    var at=new Date(res.cache?res.cache.storedAt:Date.now());
+    NOTE="מסונכרן עם היומן ("+p.events.length+" התקבלו), עודכן "+pad(at.getHours())+":"+pad(at.getMinutes())+":"+pad(at.getSeconds());
+    render();try{drawCal()}catch(e){}return true;
+  }
+  function finish(ok,msg){
+    busy=false;rf.classList.remove("busy");
+    var chg=LAST.a||LAST.r,ch=chg?(LAST.a?"נוספו "+LAST.a:"")+(LAST.a&&LAST.r?" · ":"")+(LAST.r?"הוסרו "+LAST.r:""):"";
+    rf.textContent=msg||(ok?(chg?"✓ סיימתי, עודכן · "+ch:"✓ סיימתי, אין שינויים"):"⚠ לא התקבל מידע מהיומן, לחצי שוב");
+    setTimeout(function(){if(!busy)rf.textContent=IDLE},8000);
+  }
+  function run(){
+    var o={cache:false};try{o.signal=AbortSignal.timeout(20000)}catch(e){}
+    mcp.invalidate("Google Calendar","list_events").catch(function(){});
+    mcp.callTool("Google Calendar","list_events",INPUT,o).then(function(r){return apply(r)},function(er){fail(er);return false}).then(finish);
+  }
+  rf.onclick=function(){
+    if(busy)return;
+    busy=true;LAST={a:0,r:0};NEWK={};rf.classList.add("busy");rf.textContent="⏳ בתהליך...";NOTE="בתהליך...";render();
+    if(!resolved){pending=true;return}
+    if(!mcp){finish(false,"⚠ אין חיבור ליומן בתצוגה הזו");return}
+    run();
+  };
+  try{if(typeof claude!=="undefined")mcp=await claude.use("mcp")}catch(e){}
+  resolved=true;MCP=mcp;
+  if(!mcp){
+    NOTE="לא מחובר ליומן, מוצגת תצוגה שמורה";render();
+    if(pending){pending=false;finish(false,"⚠ אין חיבור ליומן בתצוגה הזו")}
+    return;
+  }
+  mcp.watchTool("Google Calendar","list_events",INPUT,function(ev){
+    if(ev.type==="error")fail(ev.error);else apply(ev.result);
+  },{refetchInterval:30000});
+  if(pending){pending=false;run()}
+})();
+</script>
+</body>
+</html>
